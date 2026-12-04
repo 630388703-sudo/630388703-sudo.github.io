@@ -266,7 +266,7 @@
     // left behind, it loosens from the edges, splits into five strips and drifts back into the field.
     // Each time it is put back together the strips land a little off, the way a recalled memory does.
     const MEM_PTS = `
-      uniform sampler2D uTex; uniform float uA, uTime, uOp, uW, uH, uPx; uniform float uRes[5];
+      uniform sampler2D uTex; uniform float uGain, uA, uTime, uOp, uW, uH, uPx; uniform float uRes[5];
       attribute vec2 aUv; attribute vec3 aRnd;
       varying vec3 vCol; varying float vAlpha; varying float vTa;
       void main() {
@@ -277,7 +277,7 @@
         vec3 drift = vec3(sin(uTime * 0.21 + aRnd.x * 6.28), cos(uTime * 0.17 + aRnd.y * 6.28), sin(uTime * 0.13 + aRnd.z * 6.28)) * 0.5;
         vec3 scatter = (aRnd - 0.5) * vec3(uW * 1.5, uH * 1.7, 7.0) + drift + vec3(0.0, (band - 2.0) * 0.45, -1.2 - band * 0.35);
         p += (1.0 - k) * scatter;
-        vec4 tc = texture2D(uTex, aUv); vCol = tc.rgb; vTa = tc.a;
+        vec4 tc = texture2D(uTex, aUv); vCol = tc.rgb * uGain; vTa = tc.a;
         vAlpha = uOp * (0.25 + 0.75 * k) * (1.0 - smoothstep(0.9, 1.0, uA) * 0.85);
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_PointSize = uPx * (4.2 + (1.0 - k) * 0.8) * (10.0 / -mv.z);
@@ -286,19 +286,19 @@
     const MEM_PTS_F = `varying vec3 vCol; varying float vAlpha; varying float vTa;
       void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5 || vTa < 0.08) discard; gl_FragColor = vec4(vCol * 0.92, vAlpha * vTa * smoothstep(0.5, 0.25, d)); }`;
     const MEM_PLANE_V = `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-    const MEM_PLANE_F = `uniform sampler2D uTex; uniform float uA, uOp, uH; uniform float uRes[5]; varying vec2 vUv;
+    const MEM_PLANE_F = `uniform sampler2D uTex; uniform float uGain; uniform float uA, uOp, uH; uniform float uRes[5]; varying vec2 vUv;
       void main() {
         float b = floor(vUv.x * 5.0); float r = uRes[0];
         if (b > 0.5) r = uRes[1]; if (b > 1.5) r = uRes[2]; if (b > 2.5) r = uRes[3]; if (b > 3.5) r = uRes[4];
         vec2 uv = vec2(vUv.x, vUv.y - r / uH);
         if (uv.y < 0.0 || uv.y > 1.0) discard;
         float seam = (abs(r) > 0.001 && fract(vUv.x * 5.0) < 0.006) ? 0.0 : 1.0;
-        vec4 tc = texture2D(uTex, uv); gl_FragColor = vec4(tc.rgb * 0.92, tc.a * smoothstep(0.72, 1.0, uA) * uOp * seam);
+        vec4 tc = texture2D(uTex, uv); gl_FragColor = vec4(tc.rgb * uGain * 0.92, tc.a * smoothstep(0.72, 1.0, uA) * uOp * seam);
       }`;
     const frame = (st, tex, w, h, x, y, z, ry, main, goto) => {
       const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g);
       const res = [0, 0, 0, 0, 0];
-      const u = { uTex: { value: tex }, uA: { value: 0 }, uTime: { value: 0 }, uOp: { value: 0 }, uW: { value: w }, uH: { value: h }, uPx: { value: renderer.getPixelRatio() }, uRes: { value: res } };
+      const u = { uGain: { value: STATIONS[goto ?? st].id === 'zhixu' ? 0.65 : 1 }, uTex: { value: tex }, uA: { value: 0 }, uTime: { value: 0 }, uOp: { value: 0 }, uW: { value: w }, uH: { value: h }, uPx: { value: renderer.getPixelRatio() }, uRes: { value: res } };
       const dens = small() ? 15 : 24, nx = Math.max(16, Math.round(w * dens)), ny = Math.max(12, Math.round(h * dens)), n = nx * ny;
       const uvA = new Float32Array(n * 2), rndA = new Float32Array(n * 3), posA = new Float32Array(n * 3);
       for (let j = 0, q = 0; j < ny; j++) for (let i = 0; i < nx; i++, q++) { uvA[q * 2] = (i + 0.5) / nx; uvA[q * 2 + 1] = (j + 0.5) / ny; rndA[q * 3] = Math.random(); rndA[q * 3 + 1] = Math.random(); rndA[q * 3 + 2] = Math.random(); }
