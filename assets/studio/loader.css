@@ -10,3 +10,9 @@ html.dsy-3d #ld .ld-track,.dsy-ld .ld-track{width:240px!important;height:1px!imp
 html.dsy-3d #ld .ld-fill,.dsy-ld .ld-fill{height:100%;width:0;background:#7ea6ff!important;box-shadow:none!important;transition:width .5s cubic-bezier(.4,0,.2,1)}
 html.dsy-3d #ld .ld-pct,.dsy-ld .ld-pct{font:400 12px 'JetBrains Mono',monospace!important;letter-spacing:.12em!important;color:#6d7181!important}
 html.dsy-3d #ld .ld-sys::before,html.dsy-3d #ld .ld-sys::after,html.dsy-3d #ld .ld-msg::before,html.dsy-3d #ld .ld-msg::after,.dsy-ld .ld-sys::after,.dsy-ld .ld-msg::before{display:none!important;content:none!important}
+
+html.dsy-3d #ld,.dsy-ld{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#172139 0%,#0a101d 46%,#030509 90%)!important}
+html.dsy-3d #ld::before,.dsy-ld::before{content:"";display:block!important;position:absolute;inset:12% 9%;width:auto;height:auto;z-index:-1;pointer-events:none;background:none;border:1px solid #829dd52c;box-shadow:0 0 0 4vw #060b1508,0 0 0 calc(4vw + 1px) #758cb423;transform:perspective(750px) rotateY(-9deg);animation:arrival-depth 4s ease-in-out infinite alternate}
+html.dsy-3d #ld::after,.dsy-ld::after{content:"";display:block!important;position:absolute;inset:0;width:auto;height:auto;z-index:-1;pointer-events:none;background:radial-gradient(1.5px 1.5px at 15% 30%,#9fbff1 90%,transparent),radial-gradient(1px 1px at 76% 73%,#7597d4 90%,transparent);background-size:137px 119px,213px 193px;opacity:.4;mask-image:radial-gradient(ellipse,transparent 18%,black 85%);border:0;box-shadow:none;transform:none}
+@keyframes arrival-depth{to{transform:perspective(750px) rotateY(-5deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){html.dsy-3d #ld::before,.dsy-ld::before{animation:none}}
