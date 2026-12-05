@@ -63,9 +63,28 @@
 
   // one loader: the page's own (#ld) when it is still up, otherwise the same markup inside the tunnel
   const LD = () => document.getElementById('ld') || (root && root.querySelector('.dsy-ld'));
-  const loaderHTML = () => `<div class="rm-load dsy-ld"><div class="ld-sys">刁思予 <i>✳</i> DSY</div><div class="ld-msg">${tr('正在进入记忆隧道', 'Entering the memory tunnel')}</div><div class="ld-track"><div class="ld-fill"></div></div><div class="ld-pct">000</div></div>`;
-  const progress = (p, msg) => { const el = LD(); if (!el) return; const f = el.querySelector('.ld-fill'), c = el.querySelector('.ld-pct'), m = el.querySelector('.ld-msg'); if (f) f.style.width = p + '%'; if (c) c.textContent = String(Math.round(p)).padStart(3, '0'); if (msg && m) m.textContent = msg; };
-  const finishLoader = () => { const el = LD(); if (!el) return; progress(100); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 900); }, 250); };
+  const loaderHTML = () => `<div class="rm-load dsy-ld"><div class="ld-orbits" aria-hidden="true"><b></b><b></b><b></b></div><div class="ld-sys">刁思予 <i>✳</i> DSY</div><div class="ld-msg" role="status">${tr('正在进入记忆隧道', 'Entering the memory tunnel')}</div><div class="ld-track"><div class="ld-fill"></div></div><div class="ld-pct" aria-hidden="true">0%</div></div>`;
+  const progress = (value, message) => {
+    const el = LD();
+    if (!el) return;
+    const percent = Math.round(value);
+    el.style.setProperty('--ld-turn', (percent * 1.8) + 'deg');
+    const track = el.querySelector('.ld-track');
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-label', tr('作品集加载进度', 'Portfolio loading progress'));
+    track.setAttribute('aria-valuenow', percent);
+    el.querySelector('.ld-fill').style.width = percent + '%';
+    el.querySelector('.ld-pct').textContent = percent + '%';
+    const status = el.querySelector('.ld-msg');
+    if (message && status.textContent !== message) status.textContent = message;
+  };
+  const finishLoader = () => {
+    const el = LD();
+    if (!el || el.classList.contains('out')) return;
+    progress(100, tr('场景就绪', 'Scene ready'));
+    el.classList.add('out');
+    setTimeout(() => el.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420);
+  };
   const loadAll = () => new Promise((res, rej) => {
     let done = 0;
     const list = SCRIPTS.filter(src => !(src.includes('three.min') && window.THREE));
@@ -149,9 +168,9 @@
       $$('.rm-rail button', root).forEach(b => b.onclick = () => goTo(+b.dataset.i));
       $('.rm-sound', root).onclick = () => Sound.toggle();
       root.addEventListener('pointerdown', () => Sound.unlock(), { once: true });
-      progress(6, tr('正在进入记忆隧道', 'Entering the memory tunnel'));
+      progress(6, tr('正在加载场景组件', 'Loading scene components'));
       try { await loadAll(); build(); } catch (e) { console.error(e); LD()?.remove(); root.remove(); root = null; building = null; document.documentElement.classList.remove('dsy-3d'); origHero(); return; }
-      progress(92); start(); requestAnimationFrame(() => requestAnimationFrame(finishLoader));
+      progress(92, tr('正在绘制首帧', 'Drawing the first frame')); start(); requestAnimationFrame(() => requestAnimationFrame(finishLoader));
       setTimeout(finishLoader, 1500); // in case animation frames are held back (background tab, slow device)
     })();
     await building; building = null;
