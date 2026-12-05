@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /assets/_src/
+Sitemap: https://630388703-sudo.github.io/sitemap.xml
