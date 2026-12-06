@@ -736,7 +736,7 @@ a,button,.pc,.w-x,.w-tab,.w-img,.w-btn,.lt-btn{cursor:pointer!important;}
 </style><link rel="stylesheet" href="assets/studio/studio.css?v=20260929-4"><link rel="stylesheet" href="assets/studio/drift.css?v=20261114b"><link rel="stylesheet" href="assets/studio/polish.css?v=20261114b"><link rel="stylesheet" href="assets/studio/room.css?v=20261114b"><link rel="stylesheet" href="assets/studio/loader.css?v=20261205c">
 <link rel="stylesheet" href="assets/studio/accessibility.css"><script src="assets/studio/project-facts.js"></script>
 <style>.project-facts,.project-facts small,.project-facts>span{display:block}.project-facts{font:inherit;line-height:1.55}.project-facts small{font-size:.85em}.archive-cover{height:auto}</style>
-</head>
+<script defer src="assets/studio/contact-config.js"></script><script defer src="assets/studio/contact.js"></script></head>
 <body><noscript><style>html,body{overflow:auto!important;height:auto!important;cursor:auto!important}#ld,#shell,#cur,#ring{display:none!important}.static-archive{position:relative;z-index:10000;background:#101522;color:white;padding:5vw}.static-archive a{color:#c5d5ff}</style><main class="static-archive"><h1>刁思予 / DSY</h1><p>数字媒体艺术 · 游戏场景与交互设计，AIGC 与 UI/UX。</p><ul><li><a href="project-game-motion.html">阿蓝与狼</a> · 角色动作与施法镜头设计</li><li><a href="project-lightsout.html">熄灯巷</a> · 虚幻引擎第三人称动作游戏</li><li><a href="project-zhixu.html">知序</a> · AIGC 学习工具与知识库的移动端交互设计</li><li><a href="project-growthpain.html">生长痛</a> · 叙事探索游戏</li><li><a href="ai/jellyfish.html">机械水母</a> · 以代码生成的可交互三维形态</li><li><a href="?project=memory">忘了自己是什么</a> · 围绕记忆漂移的互动装置与影像</li><li><a href="?project=archive">马家大院档案</a> · 云南传统建筑的信息设计</li><li><a href="?project=afterimage">残像</a> · Game Jam 叙事解谜游戏</li></ul><a href="mailto:630388703@qq.com">630388703@qq.com</a></main></noscript>
 <div id="cur"></div><div id="ring"></div>
 
@@ -862,17 +862,7 @@ setTimeout(dismissIntro, Math.max(0, 1000 - performance.now()));
         <a href="mailto:630388703@qq.com" class="ct2-callme t" data-zh="联系我" data-en="Email me">联系我</a>
         <img class="ct2-avatar ct2-portrait" src="assets/studio/siyu-portrait.webp" alt="刁思予 · Siyu Diao" width="720" height="960" decoding="async" loading="lazy" srcset="assets/studio/siyu-portrait-480.webp 480w, assets/studio/siyu-portrait.webp 720w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px">
       </div>
-      <div class="ct2-right">
-        <div class="ct2-card">
-          <div class="ct2-card-title t" data-zh="联系我" data-en="Contact Me">联系我</div>
-          <div class="ct2-items" id="ct2Items"></div>
-        </div>
-        <div class="ct2-card" style="margin-top:16px;">
-          <div class="ct2-card-title t" data-zh="留言板" data-en="Message Board">留言板</div>
-          <textarea class="ct2-textarea" placeholder="" id="ct2Msg"></textarea>
-          <input class="ct2-input" type="text" placeholder="" id="ct2Detail">
-          <button class="ct2-send t" data-zh="发送消息" data-en="Send Message" onclick="sendMsg()">发送消息</button>
-        </div>
+      <div class="ct2-right"><div class="ct2-card"><portfolio-contact></portfolio-contact></div>
       </div>
       <div class="ct2-return">
         <a href="#" onclick="goHero();return false;" class="t" data-zh="↙ 返回" data-en="↙ Return">↙ 返回</a>
@@ -1212,52 +1202,14 @@ setLang = function(l){
 
 
 // ─────── CONTACT v2 ───────
-const ct2Data = {
-  zh: [
-    { icon:'📅', val:'可实习：2027 年 1 月 5 日至 2027 年 3 月中旬' },
-    { icon:'📞', val:'138-8899-7566' },
-    { icon:'✉️', val:'<a href="mailto:630388703@qq.com">630388703@qq.com</a>' },
-    { icon:'▶️', val:'<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank">B站项目视频</a>' },
-    { icon:'📄', val:'<a href="siyu-diao-resume.pdf?v=20260930-internship">下载简历 PDF</a>' },
-  ],
-  en: [
-    { icon:'📅', val:'Internship: 5 January to mid-March 2027' },
-    { icon:'📞', val:'138-8899-7566' },
-    { icon:'✉️', val:'<a href="mailto:630388703@qq.com">630388703@qq.com</a>' },
-    { icon:'▶️', val:'<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank">Bilibili Project Video</a>' },
-    { icon:'📄', val:'<a href="siyu-diao-resume.pdf?v=20260930-internship">Download CV PDF</a>' },
-  ]
-};
-
-function renderContact2(){
-  const el = document.getElementById('ct2Items');
-  if(!el) return;
-  const data = lang==='zh' ? ct2Data.zh : ct2Data.en;
-  el.innerHTML = data.map(d=>`
-    <div class="ct2-item">
-      <div class="ct2-item-icon">${d.icon}</div>
-      <div class="ct2-item-val">${d.val}</div>
-    </div>
-  `).join('');
-  const msg = document.getElementById('ct2Msg');
-  const det = document.getElementById('ct2Detail');
-  if(msg) msg.placeholder = lang==='zh' ? '写下你的留言...' : 'Start your message...';
-  if(det) det.placeholder = lang==='zh' ? '你的联系方式' : 'Your contact details';
-}
-
+function renderContact2(){}
 function goContact2(){
   hideAll();
   document.getElementById('contact2').classList.add('on');
   renderContact2();
 }
 
-function sendMsg(){
-  const msg = document.getElementById('ct2Msg').value;
-  if(!msg.trim()) return;
-  alert(lang==='zh' ? '留言已发送！感谢你的消息 ✦' : 'Message sent! Thank you ✦');
-  document.getElementById('ct2Msg').value = '';
-  document.getElementById('ct2Detail').value = '';
-}
+
 
 // ─────── hideAll helper ───────
 function hideAll(){

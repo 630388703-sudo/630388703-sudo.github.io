@@ -100,7 +100,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
 @media(max-width:1024px){.ct-inner{grid-template-columns:1fr;gap:48px;}.ct-mascot-col{order:-1;}}
 @media(max-width:768px){nav{padding:0 20px;}.container{padding:0 20px;}.nav-links{display:none;}.footer-inner{flex-direction:column;gap:16px;text-align:center;}}
 </style>
-<link rel="stylesheet" href="assets/studio/accessibility.css"></head>
+<link rel="stylesheet" href="assets/studio/accessibility.css"><script defer src="assets/studio/contact-config.js"></script><script defer src="assets/studio/contact.js"></script></head>
 <body>
 <div id="bg-layer"><div id="bg-img"></div><div class="orb orb1"></div><div class="orb orb2"></div></div>
 <div id="cur"></div><div id="cur-r"></div>
@@ -144,7 +144,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
         <p class="ct-body" data-en="I'm open to internship opportunities in game UX, interaction design and AIGC-related roles — and actively preparing graduate school applications in Interactive Media and Game Design." data-zh="我正在积极寻找游戏 UX、交互设计及 AIGC 相关实习机会，同时准备申请互动媒体与游戏设计方向的海外研究生项目。">I'm open to internship opportunities in game UX, interaction design and AIGC-related roles — and actively preparing graduate school applications in Interactive Media and Game Design.</p>
         <div class="ct-btns">
           <a href="mailto:630388703@qq.com" class="btn btn-lime" data-en="✉ Email Me" data-zh="✉ 给我发邮件">✉ Email Me</a>
-          <a href="siyu-diao-resume.pdf?v=20261115-mi" target="_blank" class="btn btn-ghost" data-en="View Resume ↗" data-zh="查看简历 ↗">View Resume ↗</a>
+          
         </div>
         <div class="ct-avail">
           <span class="avail-dot"></span>
@@ -156,36 +156,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
           <div class="ct-mascot-bg"></div>
           <img src="click-heart.webp" alt="Siyu waving" class="ct-mascot-img" id="ctMascot" decoding="async" loading="lazy" width="1024" height="1536" srcset="click-heart-480.webp 480w, click-heart.webp 1024w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px">
         </div>
-        <div class="ct-cards" style="max-width:280px;">
-          <div class="ct-card">
-            <div class="ct-card-icon">✉️</div>
-            <div class="ct-card-body">
-              <div class="ct-card-lbl">Email</div>
-              <div class="ct-card-val"><a href="mailto:630388703@qq.com">630388703@qq.com</a></div>
-            </div>
-          </div>
-          <div class="ct-card">
-            <div class="ct-card-icon">📞</div>
-            <div class="ct-card-body">
-              <div class="ct-card-lbl" data-en="Phone" data-zh="电话">Phone</div>
-              <div class="ct-card-val">138-8899-7566</div>
-            </div>
-          </div>
-          <div class="ct-card">
-            <div class="ct-card-icon">▶️</div>
-            <div class="ct-card-body">
-              <div class="ct-card-lbl">Bilibili</div>
-              <div class="ct-card-val"><a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank" data-en="View on Bilibili ↗" data-zh="B站主页 ↗">View on Bilibili ↗</a></div>
-            </div>
-          </div>
-          <div class="ct-card">
-            <div class="ct-card-icon">🎓</div>
-            <div class="ct-card-body">
-              <div class="ct-card-lbl" data-en="Target Schools" data-zh="目标院校">Target Schools</div>
-              <div class="ct-card-val" style="font-size:12px;">PolyU IME · CityU · Bristol</div>
-            </div>
-          </div>
-        </div>
+        <div class="ct-cards"><portfolio-contact></portfolio-contact></div>
       </div>
     </div>
   </div>
@@ -224,7 +195,7 @@ function skipMusic(){document.getElementById('music-modal').classList.remove('sh
 function toggleMusic(){if(!musicOn){bgm.play().catch(()=>{});musicOn=true;musicIcon.textContent='♫';musicBtn.classList.add('on');}else{bgm.pause();musicOn=false;musicIcon.textContent='♪';musicBtn.classList.remove('on');}}
 checkMusic();
 const mimg=document.getElementById('mimg'),mbub=document.getElementById('mbubble'),mascot=document.getElementById('mascot');
-const BUBBLE={hover:{en:"Let's work together! ♡",zh:'期待合作！♡'},click:{en:'Message sent! ♡',zh:'消息已发送！♡'}};
+const BUBBLE={hover:{en:"Let's work together! ♡",zh:'期待合作！♡'},click:{en:'Let's talk! ♡',zh:'欢迎交流！♡'}};
 let mState='idle',mHover=false;
 function goMascot(s,bk,dur){mState=s;if(s==='click')mimg.classList.add('jump');if(bk){mbub.textContent=BUBBLE[bk][lang];mbub.classList.add('show');}else mbub.classList.remove('show');if(dur)setTimeout(()=>{mimg.className='m-img float';mbub.classList.remove('show');mState='idle';},dur);}
 mascot.addEventListener('mouseenter',()=>{if(mState==='click')return;mHover=true;mbub.textContent=BUBBLE.hover[lang];mbub.classList.add('show');});
