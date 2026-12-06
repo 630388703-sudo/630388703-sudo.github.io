@@ -14,7 +14,7 @@ body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);cur
 #cur{position:fixed;width:10px;height:10px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;}
 #cur-r{position:fixed;width:34px;height:34px;border:1.5px solid var(--lime);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;}
 #bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-#bg-img{position:absolute;inset:-30px;background:url('网页背景.png') center/cover no-repeat;opacity:.14;transition:transform .1s linear;will-change:transform;}
+#bg-img{position:absolute;inset:-30px;background:url('page-background.webp') center/cover no-repeat;opacity:.14;transition:transform .1s linear;will-change:transform;}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;animation:orbFloat 9s ease-in-out infinite;}
 .orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(200,230,90,.5),transparent 70%);top:-60px;right:-80px;}
 .orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(200,230,90,.4),transparent 70%);bottom:0;left:-60px;animation-delay:-5s;}
@@ -132,7 +132,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
 </nav>
 <div id="mascot">
   <div class="m-bubble" id="mbubble"></div>
-  <img src="点击爱心跳一下.png" alt="Siyu" class="m-img float" id="mimg">
+  <img src="click-heart.webp" alt="Siyu" class="m-img float" id="mimg" decoding="async" width="1024" height="1536">
 </div>
 <div class="page-wrap">
 <section id="contact-main">
@@ -144,7 +144,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
         <p class="ct-body" data-en="I'm open to internship opportunities in game UX, interaction design and AIGC-related roles — and actively preparing graduate school applications in Interactive Media and Game Design." data-zh="我正在积极寻找游戏 UX、交互设计及 AIGC 相关实习机会，同时准备申请互动媒体与游戏设计方向的海外研究生项目。">I'm open to internship opportunities in game UX, interaction design and AIGC-related roles — and actively preparing graduate school applications in Interactive Media and Game Design.</p>
         <div class="ct-btns">
           <a href="mailto:630388703@qq.com" class="btn btn-lime" data-en="✉ Email Me" data-zh="✉ 给我发邮件">✉ Email Me</a>
-          <a href="刁思予_简历.pdf?v=20261115-mi" target="_blank" class="btn btn-ghost" data-en="View Resume ↗" data-zh="查看简历 ↗">View Resume ↗</a>
+          <a href="siyu-diao-resume.pdf?v=20261115-mi" target="_blank" class="btn btn-ghost" data-en="View Resume ↗" data-zh="查看简历 ↗">View Resume ↗</a>
         </div>
         <div class="ct-avail">
           <span class="avail-dot"></span>
@@ -154,7 +154,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
       <div class="ct-mascot-col">
         <div class="ct-mascot-wrap">
           <div class="ct-mascot-bg"></div>
-          <img src="点击爱心跳一下.png" alt="Siyu waving" class="ct-mascot-img" id="ctMascot">
+          <img src="click-heart.webp" alt="Siyu waving" class="ct-mascot-img" id="ctMascot" decoding="async" loading="lazy" width="1024" height="1536" srcset="click-heart-480.webp 480w, click-heart.webp 1024w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px">
         </div>
         <div class="ct-cards" style="max-width:280px;">
           <div class="ct-card">
@@ -198,7 +198,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
         <a href="index.html" data-en="Home" data-zh="首页">Home</a>
         <a href="projects.html" data-en="Projects" data-zh="项目">Projects</a>
         <a href="about.html" data-en="About" data-zh="关于">About</a>
-        <a href="刁思予_简历.pdf?v=20261115-mi" target="_blank" data-en="Resume" data-zh="简历">Resume</a>
+        <a href="siyu-diao-resume.pdf?v=20261115-mi" target="_blank" data-en="Resume" data-zh="简历">Resume</a>
       </div>
     </div>
   </div>

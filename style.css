@@ -306,7 +306,7 @@ footer a { color: var(--coral); }
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background-image: url('网页背景.png');
+  background-image: url('page-background.webp');
   background-size: cover;
   background-position: center;
   animation: floatBg 8s ease-in-out infinite;

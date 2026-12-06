@@ -24,16 +24,16 @@
   const GAP = 14;
   const STATIONS = [
     { id: 'home', nav: 'home', kicker: ['刁思予 · 数字媒体艺术 · 昆明理工大学', 'Siyu Diao · Digital Media Art · KMUST'], title: ['Field notes.', 'Field notes.'], sub: ['想法，正在发生。在游戏、影像与交互之间，把好奇心变成可以感知的体验。', 'Ideas, in the making. Across games, moving images and interaction, I turn curiosity into experiences.'], actions: [['work', ['看全部作品档案', 'Open the work archive']]] },
-    { id: 'memory', tags: [['互动装置', 'Installation'], ['像素游戏', 'Pixel game'], ['TouchDesigner', 'TouchDesigner']], meta: ['2026 · 个人项目 · 记忆漂移', '2026 · Personal · Memory Drift'], gallery: ['assets/memorydrift/boards/board-1.jpg', 'assets/memorydrift/boards/board-2.jpg', 'assets/memorydrift/boards/board-3.jpg', 'assets/memorydrift/boards/board-4.jpg', 'assets/memorydrift/boards/board-5.jpg', 'assets/studio/memory-tunnel.jpg'],  nav: 'work', key: 'memory', video: 'assets/memorydrift/MemoryDrift_loop.mp4', ratio: 16 / 9, kicker: ['008 · 互动装置 + 像素游戏 + TD 影像 · 2026', '008 · Installation, pixel game, TD film · 2026'], title: ['忘了自己是什么', 'What Was I Again?'], sub: ['遗忘是缺陷，还是自我保护？看一张照片，收集它的碎片，再被反复问同一个问题。', 'Is forgetting a defect, or self-protection? Study one photograph, collect its fragments, answer the same question three times.'] },
+    { id: 'memory', tags: [['互动装置', 'Installation'], ['像素游戏', 'Pixel game'], ['TouchDesigner', 'TouchDesigner']], meta: ['2026 · 个人项目 · 记忆漂移', '2026 · Personal · Memory Drift'], gallery: ['assets/memorydrift/boards/board-1.webp', 'assets/memorydrift/boards/board-2.webp', 'assets/memorydrift/boards/board-3.webp', 'assets/memorydrift/boards/board-4.webp', 'assets/memorydrift/boards/board-5.webp', 'assets/studio/memory-tunnel.webp'],  nav: 'work', key: 'memory', video: 'assets/memorydrift/MemoryDrift_loop.mp4', ratio: 16 / 9, kicker: ['008 · 互动装置 + 像素游戏 + TD 影像 · 2026', '008 · Installation, pixel game, TD film · 2026'], title: ['忘了自己是什么', 'What Was I Again?'], sub: ['遗忘是缺陷，还是自我保护？看一张照片，收集它的碎片，再被反复问同一个问题。', 'Is forgetting a defect, or self-protection? Study one photograph, collect its fragments, answer the same question three times.'] },
     { id: 'zhixu', tags: [['UI / UX', 'UI / UX'], ['信息架构', 'Information architecture'], ['Figma', 'Figma']], meta: ['2026 · 手机 App', '2026 · Mobile app'], gallery: ['assets/zhixu/cover.svg', 'assets/zhixu/home.svg', 'assets/zhixu/knowledge.svg', 'assets/zhixu/prompts.svg', 'assets/zhixu/tools.svg', 'assets/zhixu/profile.svg'],  key: 'zhixu', image: 'assets/zhixu/cover.svg', ratio: 1.5, kicker: ['007 · UI / UX · 手机 App', '007 · UI / UX · Mobile app'], title: ['知序 · AIGC 知识库', 'Zhixu · AIGC Fieldnotes'], sub: ['让灵感先于生成。七页界面串联知识、工具、Prompt 和个人内容。', 'Understanding before generation. Seven screens connect knowledge, tools, prompts and personal content.'] },
-    { id: 'afterimage', tags: [['叙事解谜', 'Narrative puzzle'], ['Unity 2D', 'Unity 2D'], ['AI 辅助', 'AI-assisted']], meta: ['2026 · 莉莉丝 Game Jam', '2026 · Lilith Game Jam'], gallery: ['残像预览图.webp', 'assets/studio/afterimage-lilith-certificate.jpg'],  key: 'afterimage', image: '残像预览图.webp', ratio: 1834 / 1037, kicker: ['001 · 莉莉丝 Game Jam · Unity 2D · 2026', '001 · Lilith Game Jam · Unity 2D · 2026'], title: ['残像', 'Afterimage'], sub: ['「我的 AI 队友」：你塑造了它，它也在重构你。', 'My AI Teammate: you shape it, and it reshapes you.'] },
-    { id: 'growingpains', tags: [['叙事设计', 'Narrative design'], ['Unreal Engine', 'Unreal Engine'], ['Blender', 'Blender']], meta: ['个人项目 · 叙事探索游戏', 'Personal · Narrative exploration'], gallery: ['assets/growingpains/page-1.jpg', 'assets/growingpains/page-2.jpg', 'assets/growingpains/page-3.jpg', 'assets/growingpains/page-4.jpg', 'assets/growingpains/page-5.jpg', 'assets/growingpains/page-6.jpg'],  key: 'growingpains', image: 'assets/growingpains/page-1.jpg', ratio: 1684 / 618, kicker: ['002 · 叙事探索游戏 · 个人项目', '002 · Narrative exploration · Personal project'], title: ['生长痛', 'Growth Pain'], sub: ['压力，如何悄悄改变我们对自己的认识？', 'How does pressure quietly reshape the way we see ourselves?'] },
-    { id: 'archive', tags: [['信息设计', 'Information design'], ['建筑可视化', 'Architecture'], ['Figma', 'Figma']], meta: ['2025 · 云南一颗印', '2025 · Yunnan courtyard'], gallery: ['assets/archive/cover.jpg', 'assets/archive/page-2.jpg', 'assets/archive/page-3.jpg'],  key: 'archive', image: 'assets/archive/cover.jpg', ratio: 2200 / 3112, kicker: ['005 · 云南传统建筑 · 信息可视化 · 2025', '005 · Vernacular architecture · Information design · 2025'], title: ['马家大院档案', 'Courtyard Archive'], sub: ['让建筑结构成为可以阅读的信息。', 'Make architectural structure readable.'] },
-    { id: 'aiwork', tags: [['AI 协作', 'AI collaboration'], ['Three.js', 'Three.js'], ['生成式 3D', 'Generative 3D']], meta: ['2026 · 刁思予 × Claude', '2026 · Siyu Diao × Claude'], gallery: ['assets/ai/jellyfish-cover.jpg', 'assets/ai/jellyfish-cut.webp'],  key: 'aiwork', image: 'assets/ai/jellyfish-cut.webp', ratio: 791 / 1400, h: 5.6, kicker: ['009 · AI 协作 · Three.js · 2026', '009 · AI collaboration · Three.js · 2026'], title: ['机械水母', 'Mechanical Medusa'], sub: ['一只没有模型文件的水母：全部由代码生成，可以旋转、拆开再复原。', 'A jellyfish without a model file: all generated in code, to turn, take apart and reassemble.'], actions: [['ai', ['打开 3D 作品 ↗', 'Open the 3D piece ↗']]] },
-    { id: 'lightsout', tags: [['动作游戏', 'Action game'], ['Unreal Engine 5.8', 'Unreal Engine 5.8'], ['蓝图', 'Blueprint']], meta: ['2026 · 个人 Demo', '2026 · Personal demo'], gallery: ['assets/lightsout/altar.webp', 'assets/lightsout/village.webp', 'assets/lightsout/forest.webp'], key: 'lightsout', image: 'assets/lightsout/cover.jpg', ratio: 1.5, kicker: ['010 · UE5 动作游戏 · 个人 Demo · 2026', '010 · UE5 action game · Personal demo · 2026'], title: ['熄灯巷', 'Lights Out Alley'], sub: ['长夜里，点燃熄灭的篝火，在暴雨浇灭它们之前守住回家的路。', 'In an endless night, relight the bonfires and hold them before the storm puts them out.'], actions: [['lightsout', ['打开项目页面 ↗', 'Open the project page ↗']]] },
-    {"id": "game-motion", "key": "game-motion", "tags": [["Blender", "Blender"], ["角色动画", "Character animation"]], "meta": ["Blender × AI · 游戏动画", "Blender × AI · Game animation"], "gallery": ["assets/game-motion/poster.jpg"], "image": "assets/game-motion/poster.jpg", "ratio": 1.7777777777777777, "kicker": ["011 · Blender × AI", "011 · Blender × AI"], "title": ["阿蓝与狼 · 游戏角色动作设计", "Alan and the Wolf · Character Motion"], "sub": ["阿蓝与同行的狼走进山镇广场。45 秒的表演从停步环顾转入徒手连踢，再由落地后的短暂停顿过渡到掌心施法。全片以 24 帧/秒制作，共 1080 帧。", "Alan and a wolf enter a mountain town square. Across 1,080 frames at 24 fps, a quiet pause gives way to a sequence of kicks, a landing and a spell."], "actions": [["game-motion", ["观看动作视频 ↗", "Watch motion study ↗"]]]},
+    { id: 'afterimage', tags: [['叙事解谜', 'Narrative puzzle'], ['Unity 2D', 'Unity 2D'], ['AI 辅助', 'AI-assisted']], meta: ['2026 · 莉莉丝 Game Jam', '2026 · Lilith Game Jam'], gallery: ['afterimage-preview.webp', 'assets/studio/afterimage-lilith-certificate.webp'],  key: 'afterimage', image: 'afterimage-preview.webp', ratio: 1834 / 1037, kicker: ['001 · 莉莉丝 Game Jam · Unity 2D · 2026', '001 · Lilith Game Jam · Unity 2D · 2026'], title: ['残像', 'Afterimage'], sub: ['「我的 AI 队友」：你塑造了它，它也在重构你。', 'My AI Teammate: you shape it, and it reshapes you.'] },
+    { id: 'growingpains', tags: [['叙事设计', 'Narrative design'], ['Unreal Engine', 'Unreal Engine'], ['Blender', 'Blender']], meta: ['个人项目 · 叙事探索游戏', 'Personal · Narrative exploration'], gallery: ['assets/growingpains/page-1.webp', 'assets/growingpains/page-2.webp', 'assets/growingpains/page-3.webp', 'assets/growingpains/page-4.webp', 'assets/growingpains/page-5.webp', 'assets/growingpains/page-6.webp'],  key: 'growingpains', image: 'assets/growingpains/page-1.webp', ratio: 1684 / 618, kicker: ['002 · 叙事探索游戏 · 个人项目', '002 · Narrative exploration · Personal project'], title: ['生长痛', 'Growth Pain'], sub: ['压力，如何悄悄改变我们对自己的认识？', 'How does pressure quietly reshape the way we see ourselves?'] },
+    { id: 'archive', tags: [['信息设计', 'Information design'], ['建筑可视化', 'Architecture'], ['Figma', 'Figma']], meta: ['2025 · 云南一颗印', '2025 · Yunnan courtyard'], gallery: ['assets/archive/cover.webp', 'assets/archive/page-2.webp', 'assets/archive/page-3.webp'],  key: 'archive', image: 'assets/archive/cover.webp', ratio: 2200 / 3112, kicker: ['005 · 云南传统建筑 · 信息可视化 · 2025', '005 · Vernacular architecture · Information design · 2025'], title: ['马家大院档案', 'Courtyard Archive'], sub: ['让建筑结构成为可以阅读的信息。', 'Make architectural structure readable.'] },
+    { id: 'aiwork', tags: [['AI 协作', 'AI collaboration'], ['Three.js', 'Three.js'], ['生成式 3D', 'Generative 3D']], meta: ['2026 · 刁思予 × Claude', '2026 · Siyu Diao × Claude'], gallery: ['assets/ai/jellyfish-cover.webp', 'assets/ai/jellyfish-cut.webp'],  key: 'aiwork', image: 'assets/ai/jellyfish-cut.webp', ratio: 791 / 1400, h: 5.6, kicker: ['009 · AI 协作 · Three.js · 2026', '009 · AI collaboration · Three.js · 2026'], title: ['机械水母', 'Mechanical Medusa'], sub: ['一只没有模型文件的水母：全部由代码生成，可以旋转、拆开再复原。', 'A jellyfish without a model file: all generated in code, to turn, take apart and reassemble.'], actions: [['ai', ['打开 3D 作品 ↗', 'Open the 3D piece ↗']]] },
+    { id: 'lightsout', tags: [['动作游戏', 'Action game'], ['Unreal Engine 5.8', 'Unreal Engine 5.8'], ['蓝图', 'Blueprint']], meta: ['2026 · 个人 Demo', '2026 · Personal demo'], gallery: ['assets/lightsout/altar.webp', 'assets/lightsout/village.webp', 'assets/lightsout/forest.webp'], key: 'lightsout', image: 'assets/lightsout/cover.webp', ratio: 1.5, kicker: ['010 · UE5 动作游戏 · 个人 Demo · 2026', '010 · UE5 action game · Personal demo · 2026'], title: ['熄灯巷', 'Lights Out Alley'], sub: ['长夜里，点燃熄灭的篝火，在暴雨浇灭它们之前守住回家的路。', 'In an endless night, relight the bonfires and hold them before the storm puts them out.'], actions: [['lightsout', ['打开项目页面 ↗', 'Open the project page ↗']]] },
+    {"id": "game-motion", "key": "game-motion", "tags": [["Blender", "Blender"], ["角色动画", "Character animation"]], "meta": ["Blender × AI · 游戏动画", "Blender × AI · Game animation"], "gallery": ["assets/game-motion/poster.webp"], "image": "assets/game-motion/poster.webp", "ratio": 1.7777777777777777, "kicker": ["011 · Blender × AI", "011 · Blender × AI"], "title": ["阿蓝与狼 · 游戏角色动作设计", "Alan and the Wolf · Character Motion"], "sub": ["阿蓝与同行的狼走进山镇广场。45 秒的表演从停步环顾转入徒手连踢，再由落地后的短暂停顿过渡到掌心施法。全片以 24 帧/秒制作，共 1080 帧。", "Alan and a wolf enter a mountain town square. Across 1,080 frames at 24 fps, a quiet pause gives way to a sequence of kicks, a landing and a spell."], "actions": [["game-motion", ["观看动作视频 ↗", "Watch motion study ↗"]]]},
     { id: 'thinking', nav: 'thinking', cards: true, kicker: ['能力与思考', 'How I think, how I make'], title: ['作品背后，还有这些思考。', 'Behind the work, a way of thinking.'], sub: ['创意与游戏策划 · 用户与产品思考 · AI 工作流 · 交互与技术实现 · 视觉与信息表达 · 反思与创作记录', 'Game & narrative · Product thinking · AI workflow · Interaction & making · Visual communication · Reflection'], actions: [['thinking', ['展开能力与思考', 'Read the full map']]] },
-    { id: 'contact', nav: 'contact', portrait: 'assets/studio/siyu-portrait.jpg', ratio: 0.75, kicker: ['关于 · 联系', 'About · Contact'], title: ['Hi, 我是刁思予。', "Hi, I'm Siyu."], sub: ['可实习：2027 年 1 月 5 日至 3 月中旬 · 630388703@qq.com · 138-8899-7566', 'Internship: 5 Jan to mid-March 2027 · 630388703@qq.com · 138-8899-7566'], actions: [['about', ['关于我', 'About me']], ['contact', ['联系与留言', 'Contact & message']], ['cv', ['下载简历 PDF', 'Download CV']]] },
+    { id: 'contact', nav: 'contact', portrait: 'assets/studio/siyu-portrait.webp', ratio: 0.75, kicker: ['关于 · 联系', 'About · Contact'], title: ['Hi, 我是刁思予。', "Hi, I'm Siyu."], sub: ['可实习：2027 年 1 月 5 日至 3 月中旬 · 630388703@qq.com · 138-8899-7566', 'Internship: 5 Jan to mid-March 2027 · 630388703@qq.com · 138-8899-7566'], actions: [['about', ['关于我', 'About me']], ['contact', ['联系与留言', 'Contact & message']], ['cv', ['下载简历 PDF', 'Download CV']]] },
   ];
   STATIONS.forEach((s, i) => (s.x = i * GAP));
 
@@ -63,7 +63,6 @@
 
   // one loader: the page's own (#ld) when it is still up, otherwise the same markup inside the tunnel
   const LD = () => document.getElementById('ld') || (root && root.querySelector('.dsy-ld'));
-  const loaderHTML = () => `<div class="rm-load dsy-ld"><div class="ld-orbits" aria-hidden="true"><b></b><b></b><b></b></div><div class="ld-sys">刁思予 <i>✳</i> DSY</div><div class="ld-msg" role="status">${tr('正在进入记忆隧道', 'Entering the memory tunnel')}</div><div class="ld-track"><div class="ld-fill"></div></div><div class="ld-pct" aria-hidden="true">0%</div></div>`;
   const progress = (value, message) => {
     const el = LD();
     if (!el) return;
@@ -78,13 +77,7 @@
     const status = el.querySelector('.ld-msg');
     if (message && status.textContent !== message) status.textContent = message;
   };
-  const finishLoader = () => {
-    const el = LD();
-    if (!el || el.classList.contains('out')) return;
-    progress(100, tr('场景就绪', 'Scene ready'));
-    el.classList.add('out');
-    setTimeout(() => el.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420);
-  };
+  const finishLoader = () => window.dismissIntro();
   const loadAll = () => new Promise((res, rej) => {
     let done = 0;
     const list = SCRIPTS.filter(src => !(src.includes('three.min') && window.THREE));
@@ -99,23 +92,23 @@
   // ── panels: work archive, thinking, about and contact open inside the tunnel, not in another site ──
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CAPS = [['创意与游戏策划', 'Game & narrative', '从主题出发，组织核心规则、叙事分支与玩家选择。', 'Turn a theme into rules, narrative branches and player choices.', 'afterimage', '残像 / 生长痛', 'Afterimage / Growth Pain'], ['用户与产品思考', 'Product thinking', '整理使用场景、信息结构与内容路径，让界面服务于清楚的目标。', 'Organise scenarios, information and paths around a clear purpose.', 'zhixu', '知序 · AIGC 知识库', 'Zhixu · AIGC Fieldnotes'], ['AI 应用与工作流', 'AI workflow', '把素材生成、筛选与后期整合连接起来，关注最终表达。', 'Connect generation, selection and post-production around the intended expression.', 'aiwork', '残像 / 机械水母', 'Afterimage / Mechanical Medusa'], ['交互与技术实现', 'Interaction & making', '通过 Unity、TouchDesigner 与 Web，将叙事和视觉想法变成运行中的体验。', 'Turn narrative and visual ideas into running experiences with Unity, TouchDesigner and the web.', 'memory', '记忆漂移 / 残像', 'Memory Drift / Afterimage'], ['视觉与信息表达', 'Visual communication', '以构图、字体、层级与媒介选择，把复杂内容组织为可读的信息。', 'Use composition, type, hierarchy and media to make information readable.', 'archive', '马家大院档案', 'Courtyard Archive'], ['反思与创作记录', 'Reflection & process', '把作品放回问题与选择之中，说明设计意图、实现方式和可以继续探索的地方。', 'Connect the outcome to its questions, choices and directions for further exploration.', 'growingpains', '生长痛 / 创作手记', 'Growth Pain / Notebook']];
-  const CONTACT = [['实习', 'Dates', ['2027 年 1 月 5 日至 3 月中旬', '5 January to mid-March 2027']], ['邮箱', 'Email', ['<a href="mailto:630388703@qq.com">630388703@qq.com</a>', '<a href="mailto:630388703@qq.com">630388703@qq.com</a>']], ['电话', 'Phone', ['138-8899-7566', '138-8899-7566']], ['视频', 'Video', ['<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank" rel="noopener">B 站项目视频 ↗</a>', '<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank" rel="noopener">Project video on Bilibili ↗</a>']], ['简历', 'CV', ['<a href="刁思予_简历.pdf?v=20261115-mi" target="_blank" rel="noopener">下载简历 PDF ↗</a>', '<a href="刁思予_简历.pdf?v=20261115-mi" target="_blank" rel="noopener">Download CV (PDF) ↗</a>']]];
+  const CONTACT = [['实习', 'Dates', ['2027 年 1 月 5 日至 3 月中旬', '5 January to mid-March 2027']], ['邮箱', 'Email', ['<a href="mailto:630388703@qq.com">630388703@qq.com</a>', '<a href="mailto:630388703@qq.com">630388703@qq.com</a>']], ['电话', 'Phone', ['138-8899-7566', '138-8899-7566']], ['视频', 'Video', ['<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank" rel="noopener">B 站项目视频 ↗</a>', '<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank" rel="noopener">Project video on Bilibili ↗</a>']], ['简历', 'CV', ['<a href="siyu-diao-resume.pdf?v=20261115-mi" target="_blank" rel="noopener">下载简历 PDF ↗</a>', '<a href="siyu-diao-resume.pdf?v=20261115-mi" target="_blank" rel="noopener">Download CV (PDF) ↗</a>']]];
   const aboutData = () => { try { return (typeof T !== 'undefined' && T[zh() ? 'zh' : 'en'] && T[zh() ? 'zh' : 'en'].about) || null; } catch { return null; } };
   const stationOf = key => STATIONS.findIndex(s => s.key === key);
   let panelKind = null;
   const PANELS = {
     work: () => `<h2>${tr('全部作品', 'All work')}</h2><p class="rm-lead">${tr('每件作品都在隧道里有一站。点作品名飞过去，点“打开”直接看项目手记。', 'Every project has a stop in the tunnel. Click a title to fly there, or Open to read its notebook.')}</p>
-      ${STATIONS.filter(st => st.key).map(st => `<article class="rm-case">${pills(st.tags)}<div class="rm-case-head"><button class="rm-case-title" data-fly="${st.key}">${esc(L(st.title))}</button><button class="rm-pill solid" data-open="${st.key}">${tr('打开', 'Open')} ↗</button></div><p class="rm-meta">${esc(L(st.kicker))}</p><p class="rm-case-sub">${L(st.sub)}</p><div class="rm-gallery">${(st.gallery || []).map(g => `<img src="${g}" alt="" loading="lazy">`).join('')}</div></article>`).join('')}`,
+      ${STATIONS.filter(st => st.key).map(st => `<article class="rm-case">${pills(st.tags)}<div class="rm-case-head"><button class="rm-case-title" data-fly="${st.key}">${esc(L(st.title))}</button><button class="rm-pill solid" data-open="${st.key}">${tr('打开', 'Open')} ↗</button></div><p class="rm-meta">${esc(L(st.kicker))}</p><p class="rm-case-sub">${L(st.sub)}</p><div class="rm-gallery">${(st.gallery || []).map(g => `<img src="${g}" alt="" loading="lazy" decoding="async">`).join('')}</div></article>`).join('')}`,
     thinking: () => `<h2>${tr('作品背后，还有这些思考。', 'Behind the work, a way of thinking.')}</h2><p class="rm-lead">${tr('从发现问题、组织想法，到做出原型与视觉表达。通过具体项目，了解我的创作方法和正在发展的能力。', 'From questions and ideas to prototypes and visual expression. Explore my approach through the work itself.')}</p>
       <ol class="rm-caps">${CAPS.map(c => `<li><h3>${esc(L([c[0], c[1]]))}</h3><p>${esc(L([c[2], c[3]]))}</p><button class="rm-link" data-fly="${c[4]}">${esc(L([c[5], c[6]]))} →</button></li>`).join('')}</ol>`,
     about: () => {
       const a = aboutData();
       const skills = a ? a.skills.map(s => `<li><h3>${esc(s.lbl)}</h3><p>${s.items.map(esc).join(' · ')}</p></li>`).join('') : '';
-      const creds = a ? a.credentials.map(c => `<li><a href="${c.img}" target="_blank" rel="noopener"><img src="${c.img}" alt="" loading="lazy"></a><div><small>${esc(c.type)}</small><b>${esc(c.title)}</b><p>${esc(c.desc)}</p></div></li>`).join('') : '';
+      const creds = a ? a.credentials.map(c => `<li><a href="${c.img}" target="_blank" rel="noopener"><img src="${c.img}" alt="" loading="lazy" decoding="async"></a><div><small>${esc(c.type)}</small><b>${esc(c.title)}</b><p>${esc(c.desc)}</p></div></li>`).join('') : '';
       const bio = zh()
         ? `<p class="rm-bio"><span class="k1">✳</span> 我是刁思予，昆明理工大学<span class="k2">数字媒体艺术</span>专业大三学生，在<span class="k1">游戏场景</span>、<span class="k2">AIGC</span>、<em>UI/UX</em> 和<span class="k1">互动装置</span>之间来回切换——总是被“把它做出来”吸引。做过<span class="k2">莉莉丝 Game Jam</span>的《残像》，也做了关于遗忘的装置<span class="k1">《忘了自己是什么》</span>。欢迎<button class="rm-chip" data-panel="work">随便逛逛</button>！</p>`
         : `<p class="rm-bio"><span class="k1">✳</span> I'm Siyu Diao, a third-year <span class="k2">Digital Media Art</span> student at KMUST, moving between <span class="k1">game environments</span>, <span class="k2">AIGC</span>, <em>UI/UX</em> and <span class="k1">installations</span> — always pulled towards making the thing. I made <span class="k2">Afterimage</span> for the Lilith Game Jam and an installation about forgetting, <span class="k1">What Was I Again?</span> Make yourself at <button class="rm-chip" data-panel="work">home</button>!</p>`;
-      return `<div class="rm-about-head"><img src="assets/studio/siyu-portrait.jpg" alt="${tr('刁思予', 'Siyu Diao')}"><div><h2>${tr('刁思予', 'Siyu Diao')}</h2><p class="rm-lead">${tr('昆明理工大学 · 数字媒体艺术 · 大三', 'KMUST · Digital Media Art · Third year')}</p></div></div>
+      return `<div class="rm-about-head"><img src="assets/studio/siyu-portrait.webp" alt="${tr('刁思予', 'Siyu Diao')}" decoding="async" loading="lazy" width="720" height="960" srcset="assets/studio/siyu-portrait-480.webp 480w, assets/studio/siyu-portrait.webp 720w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px"><div><h2>${tr('刁思予', 'Siyu Diao')}</h2><p class="rm-lead">${tr('昆明理工大学 · 数字媒体艺术 · 大三', 'KMUST · Digital Media Art · Third year')}</p></div></div>
         ${a ? `<p>${a.desc1}</p><p>${a.desc2}</p><h3 class="rm-sec">${esc(a.skill_label)}</h3><ul class="rm-skills">${skills}</ul><h3 class="rm-sec">${esc(a.cred_label)}</h3><ul class="rm-creds">${creds}</ul>` : ''}
         <div class="rm-acts"><button class="rm-pill solid" data-panel="contact">${tr('联系我', 'Contact me')}</button></div><p class="rm-credit-note">${tr('网站背景音乐', 'Site music')}: PYNCHON — James Gargette (CC0)</p>`;
     },
@@ -145,15 +138,15 @@
   const doAction = a => ({
     work: () => openPanel('work'), thinking: () => openPanel('thinking'), contact: () => openPanel('contact'), about: () => openPanel('about'),
     'game-motion': () => { location.href = 'assets/game-motion/film.mp4'; },
-    ai: () => { location.href = 'ai/jellyfish.html'; }, lightsout: () => { location.href = 'project-lightsout.html'; }, cv: () => window.open('刁思予_简历.pdf?v=20261115-mi', '_blank'),
+    ai: () => { location.href = 'ai/jellyfish.html'; }, lightsout: () => { location.href = 'project-lightsout.html'; }, cv: () => window.open('siyu-diao-resume.pdf?v=20261115-mi', '_blank'),
   })[a]?.();
 
   async function showRoom() {
     if (root && S) { root.hidden = false; resume(); Sound.duck(false); return; }
     if (building) return building;
     building = (async () => {
-      root = document.createElement('div'); root.id = 'room';
-      root.innerHTML = `<canvas></canvas><div class="rm-vig" aria-hidden="true"></div>${document.getElementById('ld') ? '' : loaderHTML()}
+      root = document.createElement('div'); root.id = 'room'; root.hidden = true;
+      root.innerHTML = `<canvas></canvas><div class="rm-vig" aria-hidden="true"></div>
         <header class="rm-top"><button class="rm-corner tl rm-brand" data-go="home" aria-label="${tr('首页', 'Home')}">D<b>.</b>S<b>.</b>Y</button>
           <div class="rm-tools"><button data-go="thinking" data-l='["思考","Thinking"]'>${tr('思考', 'Thinking')}</button><span class="rm-sep"></span><button class="rm-sound" aria-pressed="false" title="PYNCHON — James Gargette (CC0)" data-l='["声音","Sound"]'>${tr('声音', 'Sound')}</button><span class="rm-sep"></span><button data-lang="zh">CN</button><b>/</b><button data-lang="en">EN</button></div>
           <button class="rm-corner tr" data-go="work" data-l='["作品","work"]'>${tr('作品', 'work')}</button></header>
@@ -169,9 +162,8 @@
       $('.rm-sound', root).onclick = () => Sound.toggle();
       root.addEventListener('pointerdown', () => Sound.unlock(), { once: true });
       progress(6, tr('正在加载场景组件', 'Loading scene components'));
-      try { await loadAll(); build(); } catch (e) { console.error(e); LD()?.remove(); root.remove(); root = null; building = null; document.documentElement.classList.remove('dsy-3d'); origHero(); return; }
+      try { await loadAll(); root.hidden = false; build(); } catch (e) { console.error(e); LD()?.remove(); root.remove(); root = null; building = null; document.documentElement.classList.remove('dsy-3d'); origHero(); return; }
       progress(92, tr('正在绘制首帧', 'Drawing the first frame')); start(); requestAnimationFrame(() => requestAnimationFrame(finishLoader));
-      setTimeout(finishLoader, 1500); // in case animation frames are held back (background tab, slow device)
     })();
     await building; building = null;
   }
@@ -200,7 +192,7 @@
   }
 
   const pills = tags => `<div class="rm-pills">${(tags || []).map((t, k) => `<span class="c${k % 3}">${esc(L(t))}</span>`).join('')}</div>`;
-  const OBJ = { walker: '<span class="rm-obj"><i>(</i><img src="assets/room/traveler.png" alt=""><i>)</i></span>', jelly: '<span class="rm-obj jelly"><i>(</i><img src="assets/ai/jellyfish-cut.webp" alt=""><i>)</i></span>' };
+  const OBJ = { walker: '<span class="rm-obj"><i>(</i><img src="assets/room/traveler.webp" alt="" decoding="async" loading="lazy" width="67" height="106"><i>)</i></span>', jelly: '<span class="rm-obj jelly"><i>(</i><img src="assets/ai/jellyfish-cut.webp" alt="" decoding="async" loading="lazy" width="791" height="1400" srcset="assets/ai/jellyfish-cut-480.webp 480w, assets/ai/jellyfish-cut.webp 791w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px"><i>)</i></span>' };
   const STATEMENT = () => zh()
     ? `<span class="k0">把</span><span class="k1">好奇</span>${OBJ.walker}<span class="k0">变成</span><br><span class="k0">能被</span><span class="k2">感受</span><span class="k0">的东西，</span><br><span class="k0">再让它被</span>${OBJ.jelly}<span class="k1">记住。</span>`
     : `<span class="k0">turning</span> ${OBJ.walker} <span class="k1">curiosity</span><br><span class="k0">into things you</span> <span class="k2">feel</span><span class="k0">,</span><br><span class="k0">then</span> ${OBJ.jelly} <span class="k1">remembered.</span>`;
@@ -333,17 +325,21 @@
     const video = (src, x) => { const v = document.createElement('video'); v.dataset.src = src; v._x = x; v.loop = true; v.muted = true; v.playsInline = true; v.preload = 'none'; videos.push(v); const t = srgb(new T.VideoTexture(v)); t.minFilter = T.LinearFilter; return t; };
     const typeTex = s => canvasTex(1200, 800, (g, w, h) => { g.fillStyle = '#33463d'; g.fillRect(0, 0, w, h); g.fillStyle = '#faf1df'; g.font = '700 220px "Noto Serif SC",serif'; g.textAlign = 'center'; g.fillText(s.type[0], w / 2, h / 2 + 40); g.font = '500 40px "JetBrains Mono",monospace'; g.fillText('MA COURTYARD · YUNNAN · 2025', w / 2, h / 2 + 140); });
     const texFor = s => s.video ? null : s.image ? srgb(loader.load(s.image)) : s.type ? typeTex(s) : null;
-    STATIONS.forEach((s, i) => {
+    const builtStations = new Set();
+    function prepareStation(i) {
+      if (i < 0 || i >= STATIONS.length || builtStations.has(i)) return;
+      builtStations.add(i);
+      const s = STATIONS[i];
       const x = s.x + 5, W = 5.6;
       if (s.id === 'home') {
         // a loose collage of what lies ahead; each print takes you to its stop
-        const picks = [[1, 'assets/studio/memory-tunnel.jpg', 3.0, 1.69, 0, 1.3, -1.6, -0.08], [3, '残像预览图.webp', 2.4, 1.36, 2.9, -0.4, -2.6, -0.16], [2, 'assets/zhixu/cover.svg', 2.1, 1.4, -0.4, -1.5, -0.8, -0.04], [4, 'assets/growingpains/page-1.jpg', 2.8, 1.03, 3.4, 2.1, -3.6, -0.2], [STATIONS.findIndex(s => s.id === 'contact'), 'assets/studio/siyu-portrait.jpg', 1.1, 1.47, 5.8, 0.4, -4.2, -0.25]];
+        const picks = [[1, 'assets/studio/memory-tunnel.webp', 3.0, 1.69, 0, 1.3, -1.6, -0.08], [3, 'afterimage-preview.webp', 2.4, 1.36, 2.9, -0.4, -2.6, -0.16], [2, 'assets/zhixu/cover.svg', 2.1, 1.4, -0.4, -1.5, -0.8, -0.04], [4, 'assets/growingpains/page-1.webp', 2.8, 1.03, 3.4, 2.1, -3.6, -0.2], [STATIONS.findIndex(s => s.id === 'contact'), 'assets/studio/siyu-portrait.webp', 1.1, 1.47, 5.8, 0.4, -4.2, -0.25]];
         picks.forEach(([to, src, w, h, dx, y, z, ry]) => frame(i, srgb(loader.load(src)), w, h, x + dx, y, z, ry, false, to));
       } else if (s.video) {
         frame(i, video(s.video, x), W, W / s.ratio, x, 0.3, -1.2, -0.12, true);
-        frame(i, srgb(loader.load('assets/studio/memory-tunnel.jpg')), 2.8, 1.58, x + 5.2, 1.9, -4.2, -0.3);
-        for (let k = 1; k <= 5; k++) frame(i, srgb(loader.load(`assets/memorydrift/boards/board-${k}.jpg`)), 1.05, 1.49, x + 3.6 + k * 0.85, -1.4 + (k % 2) * 0.25, -3.2 - k * 0.7, -0.35);
-        for (let k = 1; k <= 6; k++) frame(i, srgb(loader.load(`assets/room/photos/p${String(k).padStart(2, '0')}.jpg`)), 0.8, 0.6, x - 1.6 + k * 1.3, 2.9 + (k % 2) * 0.35, -6 - (k % 3) * 0.8, -0.1);
+        frame(i, srgb(loader.load('assets/studio/memory-tunnel.webp')), 2.8, 1.58, x + 5.2, 1.9, -4.2, -0.3);
+        for (let k = 1; k <= 5; k++) frame(i, srgb(loader.load(`assets/memorydrift/boards/board-${k}.webp`)), 1.05, 1.49, x + 3.6 + k * 0.85, -1.4 + (k % 2) * 0.25, -3.2 - k * 0.7, -0.35);
+        for (let k = 1; k <= 6; k++) frame(i, srgb(loader.load(`assets/room/photos/p${String(k).padStart(2, '0')}.webp`)), 0.8, 0.6, x - 1.6 + k * 1.3, 2.9 + (k % 2) * 0.35, -6 - (k % 3) * 0.8, -0.1);
       } else if (s.cards) {
         const caps = [['创意与游戏策划', 'Game & narrative'], ['用户与产品思考', 'Product thinking'], ['AI 应用与工作流', 'AI workflow'], ['交互与技术实现', 'Interaction & making'], ['视觉与信息表达', 'Visual communication'], ['反思与创作记录', 'Reflection & process']];
         caps.forEach(([a, b], k) => frame(i, canvasTex(600, 400, (g, w, h) => { g.fillStyle = ['#f4f0e5', '#ede786', '#cfe0ff', '#f4f0e5', '#f2c9b8', '#dfe8d6'][k]; g.fillRect(0, 0, w, h); g.fillStyle = '#274bd4'; g.font = '400 64px "DM Serif Display",serif'; g.fillText('0' + (k + 1), 40, 90); g.fillStyle = '#252823'; g.font = '700 54px "Noto Serif SC",serif'; g.fillText(a, 40, 220); g.font = '500 30px sans-serif'; g.fillStyle = '#5c5a52'; g.fillText(b, 40, 280); }), 2.0, 1.33, x - 1.8 + (k % 3) * 2.35, 1.0 - Math.floor(k / 3) * 1.75, -1.6 - (k % 3) * 0.35, -0.12));
@@ -353,13 +349,14 @@
         const fh0 = s.h || 4.6, fw = s.ratio < 1 ? fh0 * s.ratio : W, fh = s.ratio < 1 ? fh0 : W / s.ratio;
         frame(i, texFor(s), fw, fh, x, 0.2, -1.2, -0.12, true);
       }
-    });
+    }
+    prepareStation(0);
 
     // bloom
     const composer = new T.EffectComposer(renderer); composer.addPass(new T.RenderPass(scene, cam));
     composer.addPass(new T.UnrealBloomPass(new T.Vector2(innerWidth, innerHeight), 0.6, 0.45, 0.82));
 
-    S = { T, renderer, composer, scene, cam, frames, nums, videos, points, rings, uniforms, halo, ripAt: -99, world: new T.Vector3(), ray: new T.Raycaster(), mouse: { x: 0, y: 0 }, pos: 0, target: 0, cur: -1, hover: null, tip: $('.rm-tip', root), END };
+    S = { T, prepareStation, renderer, composer, scene, cam, frames, nums, videos, points, rings, uniforms, halo, ripAt: -99, world: new T.Vector3(), ray: new T.Raycaster(), mouse: { x: 0, y: 0 }, pos: 0, target: 0, cur: -1, hover: null, tip: $('.rm-tip', root), END };
     onResize(); addEventListener('resize', onResize);
     { const h = document.createElement('div'); h.className = 'rm-hint'; h.setAttribute('aria-hidden', 'true');
       h.innerHTML = tr('<b>滚轮</b> / <b>拖拽</b> / <b>← →</b> 浏览', '<b>Scroll</b> / <b>drag</b> / <b>← →</b> to explore'); root.appendChild(h);
@@ -442,7 +439,10 @@
         f.visible = op > 0.01;
       });
       const mu = S.uniforms.uMouse.value; S.nums.forEach((n, i) => { const near = Math.max(0, 1 - Math.hypot(n.position.x - mu.x, n.position.y - mu.y) / 4); n.material.opacity = 0.2 + 0.3 * Math.abs(Math.sin(t * 0.7 + i)) + near * 0.6; });
-      const i = nearest(); if (i !== S.cur) { S.cur = i; caption(i); }
+      const i = nearest();
+      S.prepareStation(i);
+      if (S.target !== 0) S.prepareStation(i + Math.sign(S.target - S.pos));
+      if (i !== S.cur) { S.cur = i; caption(i); }
       S.composer.render();
     };
     loop();

@@ -14,7 +14,7 @@ body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);cur
 #cur{position:fixed;width:10px;height:10px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;}
 #cur-r{position:fixed;width:34px;height:34px;border:1.5px solid var(--lime);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;}
 #bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-#bg-img{position:absolute;inset:-30px;background:url('网页背景.png') center/cover no-repeat;opacity:.12;transition:transform .1s linear;}
+#bg-img{position:absolute;inset:-30px;background:url('page-background.webp') center/cover no-repeat;opacity:.12;transition:transform .1s linear;}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;animation:orbFloat 9s ease-in-out infinite;}
 .orb1{width:460px;height:460px;background:radial-gradient(circle,rgba(200,230,90,.5),transparent 70%);top:-80px;right:-60px;}
 .orb2{width:340px;height:340px;background:radial-gradient(circle,rgba(200,230,90,.4),transparent 70%);bottom:15%;left:-60px;animation-delay:-5s;}
@@ -163,7 +163,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
     <button class="music-btn" id="musicBtn" onclick="toggleMusic()"><span id="musicIcon">♪</span><span id="musicLbl">Music</span></button>
   </div>
 </nav>
-<div id="mascot"><div class="m-bubble" id="mbubble"></div><img src="默认.png" alt="Siyu" class="m-img float" id="mimg"></div>
+<div id="mascot"><div class="m-bubble" id="mbubble"></div><img src="mascot-idle.webp" alt="Siyu" class="m-img float" id="mimg" decoding="async" width="1024" height="1536"></div>
 <div class="page-wrap">
 <div class="breadcrumb"><div class="container"><a href="projects.html" data-en="← All Projects" data-zh="← 所有项目">← All Projects</a></div></div>
 <section id="cs-hero"><div class="container">
@@ -250,7 +250,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
 </div></section>
 <footer><div class="container-wide"><div class="footer-inner">
   <div class="footer-copy">© 2026 Siyu Diao · <span data-en="Designed &amp; Developed by Siyu" data-zh="由思予设计与开发">Designed &amp; Developed by Siyu</span></div>
-  <div class="footer-links"><a href="projects.html" data-en="All Projects" data-zh="所有项目">All Projects</a><a href="about.html" data-en="About" data-zh="关于">About</a><a href="mailto:630388703@qq.com">630388703@qq.com</a><a href="刁思予_简历.pdf" target="_blank" data-en="Resume" data-zh="简历">Resume</a></div>
+  <div class="footer-links"><a href="projects.html" data-en="All Projects" data-zh="所有项目">All Projects</a><a href="about.html" data-en="About" data-zh="关于">About</a><a href="mailto:630388703@qq.com">630388703@qq.com</a><a href="siyu-diao-resume.pdf" target="_blank" data-en="Resume" data-zh="简历">Resume</a></div>
 </div></div></footer>
 </div>
 <script>
@@ -272,7 +272,7 @@ function skipMusic(){document.getElementById('music-modal').classList.remove('sh
 function toggleMusic(){if(!musicOn){bgm.play().catch(()=>{});musicOn=true;musicIcon.textContent='♫';musicBtn.classList.add('on');}else{bgm.pause();musicOn=false;musicIcon.textContent='♪';musicBtn.classList.remove('on');}}
 checkMusic();
 const mimg=document.getElementById('mimg'),mbub=document.getElementById('mbubble'),mascot=document.getElementById('mascot');
-const IMGS={idle:'默认.png',hover:'HOVER 打招呼.png',click:'点击爱心跳一下.png',walk:'步行.png'};
+const IMGS={idle:'mascot-idle.webp',hover:'wave-hello.webp',click:'click-heart.webp',walk:'walking.webp'};
 const BUBBLE={hover:{en:"Hi! I'm Siyu :)",zh:'你好！我是思予～'},click:{en:'Thanks for visiting ♡',zh:'感谢来访 ♡'}};
 let mState='idle',mHover=false,mScrollT=null;
 function goMascot(s,bk,dur){mState=s;mimg.className='m-img';mimg.src=IMGS[s]||IMGS.idle;if(s==='idle')mimg.classList.add('float');if(s==='click')mimg.classList.add('jump');if(bk){mbub.textContent=BUBBLE[bk][lang];mbub.classList.add('show');}else mbub.classList.remove('show');if(dur)setTimeout(()=>resolve(),dur);}
@@ -280,7 +280,7 @@ function resolve(){if(mHover)goMascot('hover','hover');else goMascot('idle',null
 mascot.addEventListener('mouseenter',()=>{if(mState==='click')return;mHover=true;goMascot('hover','hover');});
 mascot.addEventListener('mouseleave',()=>{mHover=false;if(mState!=='click')resolve();});
 mascot.addEventListener('click',e=>{e.stopPropagation();goMascot('click','click',1000);});
-window.addEventListener('scroll',()=>{if(mState==='click')return;mimg.className='m-img';mimg.src='步行.png';mbub.classList.remove('show');clearTimeout(mScrollT);mScrollT=setTimeout(resolve,500);});
+window.addEventListener('scroll',()=>{if(mState==='click')return;mimg.className='m-img';mimg.src='walking.webp';mbub.classList.remove('show');clearTimeout(mScrollT);mScrollT=setTimeout(resolve,500);});
 const revObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});},{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 </script>

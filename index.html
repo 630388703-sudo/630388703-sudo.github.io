@@ -18,7 +18,8 @@
 <link rel="icon" href="assets/studio/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/studio/apple-touch-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Noto+Serif+SC:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#0A0C0F;--bg2:#0E1117;--bg3:#141820;
@@ -738,6 +739,15 @@ a,button,.pc,.w-x,.w-tab,.w-img,.w-btn,.lt-btn{cursor:pointer!important;}
 <div id="cur"></div><div id="ring"></div>
 
 <!-- LOADING -->
+<script>
+window.dismissIntro = function () {
+  document.documentElement.classList.add('intro-complete');
+  document.getElementById('ld')?.remove();
+  try { sessionStorage.setItem('dsy.intro.seen','1'); } catch {}
+};
+try { if (sessionStorage.getItem('dsy.intro.seen')) dismissIntro(); } catch {}
+setTimeout(dismissIntro, Math.max(0, 1000 - performance.now()));
+</script>
 <div id="ld"><div class="ld-orbits" aria-hidden="true"><b></b><b></b><b></b></div>
   <div class="ld-corners"><span></span><span></span><span></span><span></span></div>
   <div class="ld-sub">SYRA DIAO / SELECTED WORK / 2026</div>
@@ -745,6 +755,7 @@ a,button,.pc,.w-x,.w-tab,.w-img,.w-btn,.lt-btn{cursor:pointer!important;}
   <div class="ld-msg" role="status" id="ldMsg">Initializing Portfolio...</div>
   <div class="ld-track"><div class="ld-fill" id="ldFill"></div></div>
   <div class="ld-pct" id="ldPct">0%</div>
+  <button class="ld-skip" type="button" onclick="dismissIntro()" data-zh="跳过" data-en="Skip">跳过</button>
 </div>
 
 <!-- FLUID BG -->
@@ -778,8 +789,8 @@ a,button,.pc,.w-x,.w-tab,.w-img,.w-btn,.lt-btn{cursor:pointer!important;}
   <div id="hero">
     <div class="hero-board" aria-hidden="true">
       <div class="hero-paper"></div>
-      <img class="hero-image-main" src="peek.webp" alt="">
-      <img class="hero-image-small" src="Typing（坐在电脑前设计）.png" alt="">
+      <img class="hero-image-main" src="peek.webp" alt="" decoding="async" width="1024" height="1536" srcset="peek-480.webp 480w, peek.webp 1024w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px">
+      <img class="hero-image-small" src="typing-desk.webp" alt="" decoding="async" width="1536" height="1024" srcset="typing-desk-480.webp 480w, typing-desk-960.webp 960w, typing-desk.webp 1536w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px">
       <span class="hero-sticker">DESIGN<br>IN MOTION ↗</span>
       <span class="hero-sticker alt">刁思予 / DSY</span>
     </div>
@@ -847,7 +858,7 @@ a,button,.pc,.w-x,.w-tab,.w-img,.w-btn,.lt-btn{cursor:pointer!important;}
       <div class="ct2-left contact-photo-card">
         <div class="ct2-hi t" data-zh="Hi!" data-en="Hi!">Hi!</div>
         <div class="ct2-callme t" data-zh="CALL ME" data-en="CALL ME">CALL ME</div>
-        <img class="ct2-avatar ct2-portrait" src="assets/studio/siyu-portrait.jpg" alt="刁思予 · Siyu Diao" width="720" height="960" decoding="async">
+        <img class="ct2-avatar ct2-portrait" src="assets/studio/siyu-portrait.webp" alt="刁思予 · Siyu Diao" width="720" height="960" decoding="async" loading="lazy" srcset="assets/studio/siyu-portrait-480.webp 480w, assets/studio/siyu-portrait.webp 720w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px">
       </div>
       <div class="ct2-right">
         <div class="ct2-card">
@@ -940,8 +951,8 @@ const T={
       ],
       cred_label:'学习经历与认证',
       credentials:[
-        {type:'项目完成证明',title:'Autodesk 3ds Max Visualization Designer',desc:'完成项目要求；作为三维可视化与场景设计学习经历记录。',img:'certificate-autodesk-3dsmax.jpg'},
-        {type:'课程参与证明 · 2026',title:'Art and Design for SDGs Study Course',desc:'参与 SDGs-ART 学习课程；按证书原文标注为参与经历。',img:'certificate-sdgs-art-2026.jpg'},
+        {type:'项目完成证明',title:'Autodesk 3ds Max Visualization Designer',desc:'完成项目要求；作为三维可视化与场景设计学习经历记录。',img:'certificate-autodesk-3dsmax.webp'},
+        {type:'课程参与证明 · 2026',title:'Art and Design for SDGs Study Course',desc:'参与 SDGs-ART 学习课程；按证书原文标注为参与经历。',img:'certificate-sdgs-art-2026.webp'},
       ],
     },
     contact:{
@@ -950,7 +961,7 @@ const T={
       h1:'联系我',en:'CONTACT — PROJECTS / INTERNSHIP / EXCHANGE',
       num:'游戏场景 · AIGC · UI/UX · 互动体验',
       avail:'可实习：2027 年 1 月 5 日至 2027 年 3 月中旬。欢迎交流项目合作、展览与作品反馈。',
-      items:[['Email','<a href="mailto:630388703@qq.com">630388703@qq.com</a>'],['电话','138-8899-7566'],['Bilibili','<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank">刁思予的 B站项目视频</a>'],['简历','<a href="刁思予_简历.pdf?v=20260930-internship" class="w-btn pri" style="display:inline-block;margin-top:4px;">下载简历 PDF</a>']],
+      items:[['Email','<a href="mailto:630388703@qq.com">630388703@qq.com</a>'],['电话','138-8899-7566'],['Bilibili','<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank">刁思予的 B站项目视频</a>'],['简历','<a href="siyu-diao-resume.pdf?v=20260930-internship" class="w-btn pri" style="display:inline-block;margin-top:4px;">下载简历 PDF</a>']],
     },
   },
   en:{
@@ -995,8 +1006,8 @@ const T={
       ],
       cred_label:'Learning & Credentials',
       credentials:[
-        {type:'Program Completion',title:'Autodesk 3ds Max Visualization Designer',desc:'Completed the program requirements; recorded as 3D visualization and environment-design training.',img:'certificate-autodesk-3dsmax.jpg'},
-        {type:'Course Participation · 2026',title:'Art and Design for SDGs Study Course',desc:'Participated in the SDGs-ART study course; presented as participation, following the certificate wording.',img:'certificate-sdgs-art-2026.jpg'},
+        {type:'Program Completion',title:'Autodesk 3ds Max Visualization Designer',desc:'Completed the program requirements; recorded as 3D visualization and environment-design training.',img:'certificate-autodesk-3dsmax.webp'},
+        {type:'Course Participation · 2026',title:'Art and Design for SDGs Study Course',desc:'Participated in the SDGs-ART study course; presented as participation, following the certificate wording.',img:'certificate-sdgs-art-2026.webp'},
       ],
     },
     contact:{
@@ -1005,7 +1016,7 @@ const T={
       h1:'CONTACT',en:'PROJECTS / INTERNSHIP / EXCHANGE',
       num:'Game Environment / AIGC / UI/UX / Interaction',
       avail:'Available for an internship from 5 January to mid-March 2027. Open to project collaborations, exhibitions and portfolio feedback.',
-      items:[['Email','<a href="mailto:630388703@qq.com">630388703@qq.com</a>'],['Phone','138-8899-7566'],['Bilibili','<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank">DSY on Bilibili</a>'],['Resume','<a href="刁思予_简历.pdf?v=20260930-internship" class="w-btn pri" style="display:inline-block;margin-top:4px;">Download CV PDF</a>']],
+      items:[['Email','<a href="mailto:630388703@qq.com">630388703@qq.com</a>'],['Phone','138-8899-7566'],['Bilibili','<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank">DSY on Bilibili</a>'],['Resume','<a href="siyu-diao-resume.pdf?v=20260930-internship" class="w-btn pri" style="display:inline-block;margin-top:4px;">Download CV PDF</a>']],
     },
   }
 };
@@ -1014,27 +1025,10 @@ const T={
 let lang='zh',curKey=null;
 
 // ─────── LOADING ───────
-const ldMsgs_zh=T.zh.loading,ldMsgs_en=T.en.loading;
-let ldi=0,lpct=0;
-const ldMsg=document.getElementById('ldMsg');
-const ldFill=document.getElementById('ldFill');
-const ldPct=document.getElementById('ldPct');
-const ldEl=document.getElementById('ld');
-const shellEl=document.getElementById('shell');
-const fluidEl=document.getElementById('fluid');
-
-function animPct(to){let c=parseInt(ldPct.textContent)||0;const s=()=>{c=Math.min(c+2,to);ldPct.textContent=c+'%';if(c<to)requestAnimationFrame(s);};s();}
-function ldStep(){
-  const msgs=lang==='zh'?ldMsgs_zh:ldMsgs_en;
-  if(ldi<msgs.length){
-    ldMsg.textContent=msgs[ldi];
-    lpct=Math.round((ldi+1)/msgs.length*100);
-    ldFill.style.width=lpct+'%';animPct(lpct);ldi++;
-    if(ldi<msgs.length)setTimeout(ldStep,110);
-    else setTimeout(()=>{ldEl.classList.add('out');setTimeout(()=>{ldEl.remove();shellEl.classList.add('on');fluidEl.classList.add('on');const go=document.getElementById('gridOverlay');if(go)go.classList.add('on');},800);},400);
-  }
-}
-if(document.documentElement.classList.contains('dsy-3d')){shellEl.classList.add('on');ldMsg.textContent=lang==='zh'?'正在进入记忆隧道':'Entering the memory tunnel';}else setTimeout(ldStep,50);
+document.getElementById('shell').classList.add('on');
+document.getElementById('fluid').classList.add('on');
+document.getElementById('gridOverlay')?.classList.add('on');
+if (!document.documentElement.classList.contains('dsy-3d')) window.dismissIntro();
 
 // ─────── CURSOR ───────
 const cur=document.getElementById('cur');
@@ -1123,15 +1117,15 @@ function buildPanel(key,idx){
   if(key==='afterimage'){
     if(idx===0)return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.overview_num}</div><div class="w-h1">${d.h1}</div><div class="w-en">${d.en}</div><div class="w-htags">${buildTags(d.tags,true)}</div></div><div class="w-ct"><div class="w-sl">${d.overview_label}</div><iframe src="//player.bilibili.com/player.html?bvid=BV1D6dLBiExR&autoplay=0" scrolling="no" frameborder="0" allowfullscreen class="w-media"></iframe><p class="w-p">${d.desc}</p></div>`;
     if(idx===1)return`<div class="w-ct"><div class="w-sl">${d.tech_label}</div><div class="w-g2">${d.boxes.map((b,i)=>`<div class="w-box${i>1?' yl':''}"><h4>${b[0]}</h4><p>${b[1]}</p></div>`).join('')}</div><div class="w-sl" style="margin-top:24px;">${d.gameplay}</div><iframe title="残像项目视频" src="https://player.bilibili.com/player.html?bvid=BV1D6dLBiExR&autoplay=0" allowfullscreen class="w-media"></iframe></div>`;
-    if(idx===2)return`<div class="w-ct"><div class="w-sl">${d.visual_label}</div><p class="w-p">${d.visual_desc}</p><div class="w-g2i"><img src="有色场景.png" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/9;object-fit:cover;"><img src="奶茶店png.png" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/9;object-fit:cover;"></div></div>`;
+    if(idx===2)return`<div class="w-ct"><div class="w-sl">${d.visual_label}</div><p class="w-p">${d.visual_desc}</p><div class="w-g2i"><img src="scene-color.webp" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/9;object-fit:cover;" decoding="async" loading="lazy" width="1920" height="1080" srcset="scene-color-480.webp 480w, scene-color-960.webp 960w, scene-color.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px"><img src="tea-shop.webp" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/9;object-fit:cover;" decoding="async" loading="lazy" width="1920" height="1080" srcset="tea-shop-480.webp 480w, tea-shop-960.webp 960w, tea-shop.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px"></div></div>`;
   }
   if(key==='archive'){
-    return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.num}</div><div class="w-h1" style="font-size:clamp(20px,3vw,36px);">${d.h1}</div><div class="w-en">${d.en}</div><div class="w-htags">${buildTags(d.tags,true)}</div></div><div class="w-ct"><p class="w-p">${d.desc}</p><iframe src="./马家大院.pdf" class="w-pdf"></iframe><div class="w-actions"><a href="./马家大院.pdf" target="_blank" class="w-btn pri">${d.open}</a><a href="./马家大院.pdf" download class="w-btn">${d.dl}</a></div></div>`;
+    return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.num}</div><div class="w-h1" style="font-size:clamp(20px,3vw,36px);">${d.h1}</div><div class="w-en">${d.en}</div><div class="w-htags">${buildTags(d.tags,true)}</div></div><div class="w-ct"><p class="w-p">${d.desc}</p><iframe src="./courtyard-archive.pdf" class="w-pdf"></iframe><div class="w-actions"><a href="./courtyard-archive.pdf" target="_blank" class="w-btn pri">${d.open}</a><a href="./courtyard-archive.pdf" download class="w-btn">${d.dl}</a></div></div>`;
   }
   if(key==='about'){
     if(idx===0)return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.num}</div><div class="w-h1">${d.h1}</div><div class="w-en">${d.en}</div><div class="w-htags">${buildTags(d.tags,true)}</div></div><div class="w-ct"><p class="w-p">${d.desc1}</p><p class="w-p" style="font-style:italic;border-left:3px solid var(--blue);padding-left:16px;">${d.desc2}</p></div>`;
     if(idx===1)return`<div class="w-ct"><div class="w-sl">${d.skill_label}</div><div class="sm-grid">${d.skills.map(s=>`<div class="sm ${s.mod}"><div class="sm-lbl">${s.lbl}</div><div class="sm-name">${s.name}</div><div class="sm-items">${s.items.map(i=>`<div class="sm-i">${i}</div>`).join('')}</div></div>`).join('')}</div></div>`;
-    if(idx===2)return`<div class="w-ct"><div class="w-sl">${d.cred_label}</div><div class="w-g2">${d.credentials.map(c=>`<div class="w-box"><img src="${c.img}" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/10;object-fit:cover;margin-bottom:16px;"><h4>${c.type}</h4><div class="sm-name" style="color:var(--text);margin-bottom:8px;">${c.title}</div><p>${c.desc}</p></div>`).join('')}</div></div>`;
+    if(idx===2)return`<div class="w-ct"><div class="w-sl">${d.cred_label}</div><div class="w-g2">${d.credentials.map(c=>`<div class="w-box"><img src="${c.img}" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/10;object-fit:cover;margin-bottom:16px;" decoding="async" loading="lazy"><h4>${c.type}</h4><div class="sm-name" style="color:var(--text);margin-bottom:8px;">${c.title}</div><p>${c.desc}</p></div>`).join('')}</div></div>`;
   }
   if(key==='contact'){
     return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.num}</div><div class="w-h1">${d.h1}</div><div class="w-en">${d.en}</div><div style="background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.25);padding:12px 16px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--blue);">✦ ${d.avail}</div></div><div class="w-ct">${d.items.map(i=>`<div class="ci"><div class="ci-lbl">${i[0]}</div><div class="ci-val">${i[1]}</div></div>`).join('')}</div>`;
@@ -1222,14 +1216,14 @@ const ct2Data = {
     { icon:'📞', val:'138-8899-7566' },
     { icon:'✉️', val:'<a href="mailto:630388703@qq.com">630388703@qq.com</a>' },
     { icon:'▶️', val:'<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank">B站项目视频</a>' },
-    { icon:'📄', val:'<a href="刁思予_简历.pdf?v=20260930-internship">下载简历 PDF</a>' },
+    { icon:'📄', val:'<a href="siyu-diao-resume.pdf?v=20260930-internship">下载简历 PDF</a>' },
   ],
   en: [
     { icon:'📅', val:'Internship: 5 January to mid-March 2027' },
     { icon:'📞', val:'138-8899-7566' },
     { icon:'✉️', val:'<a href="mailto:630388703@qq.com">630388703@qq.com</a>' },
     { icon:'▶️', val:'<a href="https://www.bilibili.com/video/BV1D6dLBiExR" target="_blank">Bilibili Project Video</a>' },
-    { icon:'📄', val:'<a href="刁思予_简历.pdf?v=20260930-internship">Download CV PDF</a>' },
+    { icon:'📄', val:'<a href="siyu-diao-resume.pdf?v=20260930-internship">Download CV PDF</a>' },
   ]
 };
 
@@ -1439,12 +1433,12 @@ function toggleMusic(){
   }
 }
 </script>
-<script src="assets/studio/studio.js?v=20261204f"></script>
-<script src="assets/studio/drift.js?v=20261114b"></script>
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/studio/motion.js?v=20261114b"></script>
-<script src="assets/studio/polish.js?v=20261114b"></script>
-<script src="assets/studio/room.js?v=20261205b"></script>
+<script defer src="assets/studio/studio.js?v=20261204f"></script>
+<script defer src="assets/studio/drift.js?v=20261114b"></script>
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="assets/studio/motion.js?v=20261114b"></script>
+<script defer src="assets/studio/polish.js?v=20261114b"></script>
+<script defer src="assets/studio/room.js?v=20261205b"></script>
 </body>
 </html>

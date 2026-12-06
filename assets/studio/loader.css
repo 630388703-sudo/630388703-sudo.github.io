@@ -164,3 +164,6 @@ html.dsy-3d #ld::after,.dsy-ld::after{background-image:
 @keyframes dust-before{from{transform:translate(-1%,-1%)}to{transform:translate(2%,2%)}}
 @keyframes dust-after{from{transform:translate(2%,3%) scale(.99)}to{transform:translate(-2%,-3%) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){html.dsy-3d #ld::before,html.dsy-3d #ld::after,.dsy-ld::before,.dsy-ld::after{animation:none}}
+
+html.intro-complete #ld{display:none!important}
+#ld .ld-skip{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-width:60px;min-height:44px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:24px;cursor:pointer}

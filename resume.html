@@ -13,7 +13,7 @@ body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);cur
 #cur{position:fixed;width:10px;height:10px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;}
 #cur-r{position:fixed;width:34px;height:34px;border:1.5px solid var(--lime);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;}
 #bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-#bg-img{position:absolute;inset:-30px;background:url('网页背景.png') center/cover no-repeat;opacity:.12;transition:transform .1s linear;}
+#bg-img{position:absolute;inset:-30px;background:url('page-background.webp') center/cover no-repeat;opacity:.12;transition:transform .1s linear;}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;animation:orbFloat 9s ease-in-out infinite;}
 .orb1{width:460px;height:460px;background:radial-gradient(circle,rgba(200,230,90,.5),transparent 70%);top:-80px;left:-60px;}
 .orb2{width:340px;height:340px;background:radial-gradient(circle,rgba(200,230,90,.4),transparent 70%);bottom:10%;right:-40px;animation-delay:-5s;}
@@ -113,7 +113,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
 </nav>
 <div id="mascot">
   <div class="m-bubble" id="mbubble"></div>
-  <img src="默认.png" alt="Siyu" class="m-img float" id="mimg">
+  <img src="mascot-idle.webp" alt="Siyu" class="m-img float" id="mimg" decoding="async" width="1024" height="1536">
 </div>
 <div class="page-wrap">
 <section id="resume-header">
@@ -125,8 +125,8 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
         <p style="margin-top:12px;line-height:1.6" data-en="Internship availability: 5 January to mid-March 2027" data-zh="可实习时间：2027年1月5日至2027年3月中旬">Internship availability: 5 January to mid-March 2027</p>
       </div>
       <div class="rh-btns">
-        <a href="刁思予_简历.pdf?v=20261115-mi" target="_blank" class="btn btn-lime" data-en="Open PDF ↗" data-zh="打开 PDF ↗">Open PDF ↗</a>
-        <a href="刁思予_简历.pdf?v=20261115-mi" download class="btn btn-ghost" data-en="Download ↓" data-zh="下载 ↓">Download ↓</a>
+        <a href="siyu-diao-resume.pdf?v=20261115-mi" target="_blank" class="btn btn-lime" data-en="Open PDF ↗" data-zh="打开 PDF ↗">Open PDF ↗</a>
+        <a href="siyu-diao-resume.pdf?v=20261115-mi" download class="btn btn-ghost" data-en="Download ↓" data-zh="下载 ↓">Download ↓</a>
       </div>
     </div>
   </div>
@@ -135,16 +135,16 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
   <div class="container">
     <div class="pdf-frame-wrap">
       <div class="pdf-frame-bar">
-        <span class="pdf-frame-title" data-en="刁思予_简历.pdf" data-zh="刁思予_简历.pdf">刁思予_简历.pdf</span>
+        <span class="pdf-frame-title" data-en="siyu-diao-resume.pdf" data-zh="siyu-diao-resume.pdf">siyu-diao-resume.pdf</span>
         <div class="pdf-frame-actions">
-          <a href="刁思予_简历.pdf?v=20261115-mi" target="_blank" class="pdf-action" data-en="Open in new tab" data-zh="在新标签页打开">Open in new tab</a>
-          <a href="刁思予_简历.pdf?v=20261115-mi" download class="pdf-action" data-en="Download" data-zh="下载">Download</a>
+          <a href="siyu-diao-resume.pdf?v=20261115-mi" target="_blank" class="pdf-action" data-en="Open in new tab" data-zh="在新标签页打开">Open in new tab</a>
+          <a href="siyu-diao-resume.pdf?v=20261115-mi" download class="pdf-action" data-en="Download" data-zh="下载">Download</a>
         </div>
       </div>
-      <iframe src="刁思予_简历.pdf?v=20261115-mi" width="100%" height="860" style="display:block;border:none;" id="pdfFrame">
+      <iframe src="siyu-diao-resume.pdf?v=20261115-mi" width="100%" height="860" style="display:block;border:none;" id="pdfFrame">
         <div class="pdf-fallback">
           <p data-en="Your browser doesn't support inline PDF viewing." data-zh="您的浏览器不支持内嵌 PDF 预览。">Your browser doesn't support inline PDF viewing.</p>
-          <a href="刁思予_简历.pdf?v=20261115-mi" target="_blank" class="btn btn-lime" data-en="Open PDF ↗" data-zh="打开 PDF ↗">Open PDF ↗</a>
+          <a href="siyu-diao-resume.pdf?v=20261115-mi" target="_blank" class="btn btn-lime" data-en="Open PDF ↗" data-zh="打开 PDF ↗">Open PDF ↗</a>
         </div>
       </iframe>
     </div>
