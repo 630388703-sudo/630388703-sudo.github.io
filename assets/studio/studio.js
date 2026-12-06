@@ -76,12 +76,13 @@
   goDesk=function(){hideAll();currentView='work';renderDesk();$('#desk').classList.add('on');markNav(1);};
   goSkills=function(){hideAll();currentView='thinking';renderSkills();$('#skills').classList.add('on');markNav(2);};
   const oldContact=goContact2;goContact2=function(){oldContact();currentView='contact';markNav(4);};
-  setLang=function(l){if(l===lang)return;lang=l;document.documentElement.lang=l==='en'?'en':'zh-CN';$('#ltCN').classList.toggle('active',l==='zh');$('#ltEN').classList.toggle('active',l==='en');document.querySelectorAll('[data-zh][data-en]').forEach(el=>el.innerHTML=el.getAttribute('data-'+l));renderHome();if(currentView==='work')renderDesk();if(currentView==='thinking')renderSkills();if(currentView==='contact')renderContact2();if(curKey)renderWin(curKey);if(bookProject)renderBook();};
+  setLang=function(l){if(!['en','zh'].includes(l))return;try{localStorage.setItem('dsy.lang',l)}catch{}if(l===lang)return;lang=l;document.documentElement.lang=l==='en'?'en':'zh-CN';$('#ltCN').classList.toggle('active',l==='zh');$('#ltEN').classList.toggle('active',l==='en');document.querySelectorAll('[data-zh][data-en]').forEach(el=>el.innerHTML=el.getAttribute('data-'+l));renderHome();if(currentView==='work')renderDesk();if(currentView==='thinking')renderSkills();if(currentView==='contact')renderContact2();if(curKey)renderWin(curKey);if(bookProject)renderBook();};
   // GitHub Pages has no message API: open an actual email draft, never a fake success toast.
   sendMsg=function(){const text=$('#ct2Msg').value.trim(),contact=$('#ct2Detail').value.trim();if(!text){$('#ct2Msg').focus();return;}location.href='mailto:630388703@qq.com?subject='+encodeURIComponent(tr('来自作品网站的联系','Portfolio enquiry'))+'&body='+encodeURIComponent(text+'\n\n'+contact);};
   $('#ct2Msg').setAttribute('aria-label','留言内容 / Message');$('#ct2Detail').setAttribute('aria-label','联系方式 / Contact details');
   const msgBtn=$('.ct2-send');msgBtn.dataset.zh='通过邮件联系';msgBtn.dataset.en='Open email draft';msgBtn.textContent='通过邮件联系';
   renderHome();markNav(0);
   window.addEventListener('resize',()=>{if(dialog.open){const track=dialog.querySelector('.book-track');track.scrollLeft=bookPage*track.clientWidth;}});
+  try { const preferred = new URLSearchParams(location.search).get('lang') || localStorage.getItem('dsy.lang'); if(preferred) setLang(preferred); } catch {}
   const route=new URLSearchParams(location.search);const requestedProject=projects.find(p=>p.key===route.get('project'));if(route.get('view')==='work'||requestedProject){goDesk();if(requestedProject)openBook(requestedProject);}else if(route.get('view')==='contact')goContact2();
 })();

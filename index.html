@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="assets/vendor/three.min.js" as="script">
-<script>/* 3D unless ?static or no WebGL — set before first paint so the loader is already dark */(function(){if(/[?&]static/.test(location.search))return;try{var c=document.createElement("canvas");if(c.getContext("webgl2")||c.getContext("webgl"))document.documentElement.classList.add("dsy-3d");}catch(e){}})();</script>
+<script>/* 3D unless ?static or no WebGL — set before first paint so the loader is already dark */(function(){if(/[?&]static/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{var c=document.createElement("canvas");if(c.getContext("webgl2")||c.getContext("webgl"))document.documentElement.classList.add("dsy-3d");}catch(e){}})();</script>
 <title>刁思予 · DSY · Creative Technologist</title>
 <meta name="description" content="刁思予 · 数字媒体艺术 · 游戏、影像与交互创作者作品集 / Siyu Diao — creative technologist portfolio.">
 <meta property="og:type" content="website"><meta property="og:title" content="刁思予 · DSY · Creative Technologist"><meta property="og:description" content="在游戏、影像与交互之间，把好奇心变成可以感知的体验。"><meta property="og:image" content="https://630388703-sudo.github.io/assets/studio/og-cover.jpg">
@@ -32,7 +32,7 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html,body{width:100%;height:100%;overflow:hidden;}
-body{background:var(--bg);color:var(--text);font-family:'Space Grotesk','Noto Sans SC',sans-serif;cursor:none;user-select:none;}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk','Noto Sans SC',sans-serif;cursor:auto;user-select:none;}
 
 /* scanlines */
 body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
@@ -99,10 +99,10 @@ body.switching .t{opacity:0;transform:translateY(4px);}
 .top-logo{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;letter-spacing:4px;color:var(--cyan);text-shadow:0 0 12px rgba(0,229,255,0.4);}
 .top-logo b{color:var(--text-dim);}
 .top-nav{display:flex;gap:28px;list-style:none;}
-.top-nav a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);text-decoration:none;cursor:none;transition:color .2s;}
+.top-nav a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);text-decoration:none;cursor:auto;transition:color .2s;}
 .top-nav a:hover{color:var(--cyan);}
 .lang-toggle{display:flex;align-items:center;gap:0;border:1px solid var(--line);overflow:hidden;}
-.lt-btn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;padding:5px 13px;background:none;border:none;cursor:none;color:var(--text-dim);transition:all .2s;}
+.lt-btn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;padding:5px 13px;background:none;border:none;cursor:auto;color:var(--text-dim);transition:all .2s;}
 .lt-btn.active{background:var(--cyan);color:#000;}
 .lt-sep{width:1px;height:100%;background:var(--line);}
 
@@ -120,7 +120,7 @@ body.switching .t{opacity:0;transform:translateY(4px);}
 .chip::before{content:'';position:absolute;top:0;left:0;width:0;height:100%;background:var(--cyan-dim);transition:width .22s;}
 .chip:hover{border-color:var(--cyan);color:var(--cyan);}
 .chip:hover::before{width:100%;}
-.h-cta{display:inline-flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:14px 36px;border:1px solid var(--cyan);color:var(--cyan);text-decoration:none;cursor:none;transition:all .25s;opacity:0;animation:fU .7s 1s forwards;position:relative;overflow:hidden;}
+.h-cta{display:inline-flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:14px 36px;border:1px solid var(--cyan);color:var(--cyan);text-decoration:none;cursor:auto;transition:all .25s;opacity:0;animation:fU .7s 1s forwards;position:relative;overflow:hidden;}
 .h-cta::before{content:'';position:absolute;inset:0;background:var(--cyan);transform:translateX(-100%);transition:transform .25s;}
 .h-cta:hover{color:#000;}
 .h-cta:hover::before{transform:translateX(0);}
@@ -142,7 +142,7 @@ body.switching .t{opacity:0;transform:translateY(4px);}
 #desk.on{display:block;}
 .p-grid{position:absolute;inset:0;margin-top:72px;margin-bottom:44px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:1px;background:rgba(0,229,255,0.06);}
 
-.pc{position:relative;overflow:hidden;cursor:none;background:var(--bg2);transition:transform .35s cubic-bezier(.25,.46,.45,.94);}
+.pc{position:relative;overflow:hidden;cursor:auto;background:var(--bg2);transition:transform .35s cubic-bezier(.25,.46,.45,.94);}
 .pc:hover{transform:scale(.975);}
 .pc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(0,229,255,.07));opacity:0;transition:opacity .4s;z-index:1;}
 .pc:hover::after{opacity:1;}
@@ -180,10 +180,10 @@ body.switching .t{opacity:0;transform:translateY(4px);}
 .w-dot{width:12px;height:12px;border-radius:50%;}
 .dr{background:#FF5F57;}.dy{background:#FFBD2E;}.dg{background:#28C840;}
 .w-ttl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);}
-.w-x{font-size:20px;color:rgba(255,255,255,.35);background:none;border:none;cursor:none;padding:3px 8px;transition:color .2s;}
+.w-x{font-size:20px;color:rgba(255,255,255,.35);background:none;border:none;cursor:auto;padding:3px 8px;transition:color .2s;}
 .w-x:hover{color:#fff;}
 .w-tabs{display:flex;background:var(--dark);border-bottom:1px solid var(--line-d);}
-.w-tab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:11px 18px;color:rgba(255,255,255,.3);cursor:none;border-bottom:2px solid transparent;transition:all .2s;}
+.w-tab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:11px 18px;color:rgba(255,255,255,.3);cursor:auto;border-bottom:2px solid transparent;transition:all .2s;}
 .w-tab.on{color:var(--blue);border-bottom-color:var(--blue);}
 .w-tab:hover:not(.on){color:rgba(255,255,255,.65);}
 .w-body{background:var(--bg);}
@@ -216,12 +216,12 @@ body.switching .t{opacity:0;transform:translateY(4px);}
 .w-div{border:none;border-top:1px solid var(--line);margin:24px 0;}
 .w-media{width:100%;aspect-ratio:16/9;border:1px solid var(--line);margin-bottom:18px;background:var(--dark);}
 .w-pdf{width:100%;height:500px;border:1px solid var(--line);}
-.w-img{width:100%;display:block;border:1px solid var(--line);cursor:none;transition:opacity .2s;}
+.w-img{width:100%;display:block;border:1px solid var(--line);cursor:auto;transition:opacity .2s;}
 .w-img:hover{opacity:.85;}
 .w-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px;}
 .w-g2i{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
 .w-actions{display:flex;gap:10px;margin-top:14px;}
-.w-btn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:10px 22px;border:1px solid var(--text);color:var(--text);text-decoration:none;cursor:none;transition:all .22s;}
+.w-btn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:10px 22px;border:1px solid var(--text);color:var(--text);text-decoration:none;cursor:auto;transition:all .22s;}
 .w-btn:hover,.w-btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;}
 
 /* skill modules */
@@ -249,10 +249,10 @@ body.switching .t{opacity:0;transform:translateY(4px);}
 .ci-val a:hover{color:var(--blue);}
 
 /* lightbox */
-#lb{position:fixed;inset:0;z-index:9996;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;cursor:none;}
+#lb{position:fixed;inset:0;z-index:9996;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;cursor:auto;}
 #lb.on{display:flex;}
 #lb img{max-width:88vw;max-height:86vh;object-fit:contain;}
-.lb-x{position:absolute;top:22px;right:28px;font-size:22px;color:rgba(255,255,255,.45);background:none;border:none;cursor:none;transition:color .2s;}
+.lb-x{position:absolute;top:22px;right:28px;font-size:22px;color:rgba(255,255,255,.45);background:none;border:none;cursor:auto;transition:color .2s;}
 .lb-x:hover{color:#fff;}
 
 /* ── SKILLS PAGE ── */
@@ -378,7 +378,7 @@ body.switching .t{opacity:0;transform:translateY(4px);}
 .ct2-textarea:focus{border-color:var(--cyan);}
 .ct2-input{width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:13px;padding:10px 12px;outline:none;border-radius:4px;margin-bottom:12px;}
 .ct2-input:focus{border-color:var(--cyan);}
-.ct2-send{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:10px 24px;border:1px solid var(--cyan);color:var(--cyan);background:none;cursor:none;transition:all .2s;}
+.ct2-send{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:10px 24px;border:1px solid var(--cyan);color:var(--cyan);background:none;cursor:auto;transition:all .2s;}
 .ct2-send:hover{background:var(--cyan);color:#000;}
 .ct2-return{grid-column:1/-1;text-align:left;}
 .ct2-return a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--text-dim);text-decoration:none;transition:color .2s;}
@@ -393,7 +393,7 @@ body.switching .t{opacity:0;transform:translateY(4px);}
   font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;
   color:var(--gray);background:rgba(247,247,244,0.9);
   border:1px solid var(--line);padding:8px 16px;
-  cursor:none;transition:all .25s;backdrop-filter:blur(8px);
+  cursor:auto;transition:all .25s;backdrop-filter:blur(8px);
 }
 #musicBtn:hover{border-color:var(--blue);color:var(--blue);}
 #musicBtn.playing{border-color:var(--blue);color:var(--blue);}
@@ -734,7 +734,7 @@ a,button,.pc,.w-x,.w-tab,.w-img,.w-btn,.lt-btn{cursor:pointer!important;}
 @media(max-width:900px){#desk .p-grid.has-zhixu{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:300px}#desk .pc:nth-child(n){grid-column:span 1}#desk .pc:first-child{grid-column:span 2}}
 @media(max-width:640px){#desk .p-grid.has-zhixu{grid-template-columns:1fr;grid-auto-rows:310px;margin:76px 12px 58px;padding:4px 2px 22px;gap:18px}#desk .pc:nth-child(n){grid-column:span 1}#desk .pc:nth-child(2n){transform:none}#desk .pc-badge{font-size:8px;max-width:66%}#desk .pc-foot{padding:22px 16px 14px}#desk .zhixu-card::after{font-size:16px}}
 </style><link rel="stylesheet" href="assets/studio/studio.css?v=20260929-4"><link rel="stylesheet" href="assets/studio/drift.css?v=20261114b"><link rel="stylesheet" href="assets/studio/polish.css?v=20261114b"><link rel="stylesheet" href="assets/studio/room.css?v=20261114b"><link rel="stylesheet" href="assets/studio/loader.css?v=20261205c">
-</head>
+<link rel="stylesheet" href="assets/studio/accessibility.css"></head>
 <body><noscript><style>html,body{overflow:auto!important;height:auto!important;cursor:auto!important}#ld,#shell,#cur,#ring{display:none!important}.static-archive{position:relative;z-index:10000;background:#101522;color:white;padding:5vw}.static-archive a{color:#c5d5ff}</style><main class="static-archive"><h1>刁思予 / DSY</h1><p>数字媒体艺术 · 游戏场景与交互设计，AIGC 与 UI/UX。</p><ul><li><a href="project-game-motion.html">阿蓝与狼</a> · 角色动作与施法镜头设计</li><li><a href="project-lightsout.html">熄灯巷</a> · 虚幻引擎第三人称动作游戏</li><li><a href="project-zhixu.html">知序</a> · AIGC 学习工具与知识库的移动端交互设计</li><li><a href="project-growthpain.html">生长痛</a> · 叙事探索游戏</li><li><a href="ai/jellyfish.html">机械水母</a> · 以代码生成的可交互三维形态</li><li><a href="?project=memory">忘了自己是什么</a> · 围绕记忆漂移的互动装置与影像</li><li><a href="?project=archive">马家大院档案</a> · 云南传统建筑的信息设计</li><li><a href="?project=afterimage">残像</a> · Game Jam 叙事解谜游戏</li></ul><a href="mailto:630388703@qq.com">630388703@qq.com</a></main></noscript>
 <div id="cur"></div><div id="ring"></div>
 
@@ -886,10 +886,10 @@ setTimeout(dismissIntro, Math.max(0, 1000 - performance.now()));
   </div>
 
   <!-- MUSIC BTN -->
-  <div id="musicBtn" onclick="toggleMusic()" title="Sound">
+  <button type="button" aria-pressed="false" id="musicBtn" onclick="toggleMusic()" title="Sound">
     <span id="musicIcon">♪</span>
     <span id="musicLbl" class="t" data-zh="声音" data-en="SOUND">声音</span>
-  </div>
+  </button>
 
 </div><!-- /shell -->
 
@@ -1117,7 +1117,7 @@ function buildPanel(key,idx){
   if(key==='afterimage'){
     if(idx===0)return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.overview_num}</div><div class="w-h1">${d.h1}</div><div class="w-en">${d.en}</div><div class="w-htags">${buildTags(d.tags,true)}</div></div><div class="w-ct"><div class="w-sl">${d.overview_label}</div><iframe src="//player.bilibili.com/player.html?bvid=BV1D6dLBiExR&autoplay=0" scrolling="no" frameborder="0" allowfullscreen class="w-media"></iframe><p class="w-p">${d.desc}</p></div>`;
     if(idx===1)return`<div class="w-ct"><div class="w-sl">${d.tech_label}</div><div class="w-g2">${d.boxes.map((b,i)=>`<div class="w-box${i>1?' yl':''}"><h4>${b[0]}</h4><p>${b[1]}</p></div>`).join('')}</div><div class="w-sl" style="margin-top:24px;">${d.gameplay}</div><iframe title="残像项目视频" src="https://player.bilibili.com/player.html?bvid=BV1D6dLBiExR&autoplay=0" allowfullscreen class="w-media"></iframe></div>`;
-    if(idx===2)return`<div class="w-ct"><div class="w-sl">${d.visual_label}</div><p class="w-p">${d.visual_desc}</p><div class="w-g2i"><img src="scene-color.webp" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/9;object-fit:cover;" decoding="async" loading="lazy" width="1920" height="1080" srcset="scene-color-480.webp 480w, scene-color-960.webp 960w, scene-color.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px"><img src="tea-shop.webp" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/9;object-fit:cover;" decoding="async" loading="lazy" width="1920" height="1080" srcset="tea-shop-480.webp 480w, tea-shop-960.webp 960w, tea-shop.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px"></div></div>`;
+    if(idx===2)return`<div class="w-ct"><div class="w-sl">${d.visual_label}</div><p class="w-p">${d.visual_desc}</p><div class="w-g2i"><img src="scene-color.webp" class="w-img" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="openLb(this.src,this.alt,this)" style="aspect-ratio:16/9;object-fit:cover;" decoding="async" loading="lazy" width="1920" height="1080" srcset="scene-color-480.webp 480w, scene-color-960.webp 960w, scene-color.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px" alt="作品场景设计图"><img src="tea-shop.webp" class="w-img" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="openLb(this.src,this.alt,this)" style="aspect-ratio:16/9;object-fit:cover;" decoding="async" loading="lazy" width="1920" height="1080" srcset="tea-shop-480.webp 480w, tea-shop-960.webp 960w, tea-shop.webp 1920w" sizes="(max-width: 700px) 100vw, (max-width: 1200px) 80vw, 1080px" alt="作品场景设计图"></div></div>`;
   }
   if(key==='archive'){
     return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.num}</div><div class="w-h1" style="font-size:clamp(20px,3vw,36px);">${d.h1}</div><div class="w-en">${d.en}</div><div class="w-htags">${buildTags(d.tags,true)}</div></div><div class="w-ct"><p class="w-p">${d.desc}</p><iframe src="./courtyard-archive.pdf" class="w-pdf"></iframe><div class="w-actions"><a href="./courtyard-archive.pdf" target="_blank" class="w-btn pri">${d.open}</a><a href="./courtyard-archive.pdf" download class="w-btn">${d.dl}</a></div></div>`;
@@ -1125,7 +1125,7 @@ function buildPanel(key,idx){
   if(key==='about'){
     if(idx===0)return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.num}</div><div class="w-h1">${d.h1}</div><div class="w-en">${d.en}</div><div class="w-htags">${buildTags(d.tags,true)}</div></div><div class="w-ct"><p class="w-p">${d.desc1}</p><p class="w-p" style="font-style:italic;border-left:3px solid var(--blue);padding-left:16px;">${d.desc2}</p></div>`;
     if(idx===1)return`<div class="w-ct"><div class="w-sl">${d.skill_label}</div><div class="sm-grid">${d.skills.map(s=>`<div class="sm ${s.mod}"><div class="sm-lbl">${s.lbl}</div><div class="sm-name">${s.name}</div><div class="sm-items">${s.items.map(i=>`<div class="sm-i">${i}</div>`).join('')}</div></div>`).join('')}</div></div>`;
-    if(idx===2)return`<div class="w-ct"><div class="w-sl">${d.cred_label}</div><div class="w-g2">${d.credentials.map(c=>`<div class="w-box"><img src="${c.img}" class="w-img" onclick="openLb(this.src)" style="aspect-ratio:16/10;object-fit:cover;margin-bottom:16px;" decoding="async" loading="lazy"><h4>${c.type}</h4><div class="sm-name" style="color:var(--text);margin-bottom:8px;">${c.title}</div><p>${c.desc}</p></div>`).join('')}</div></div>`;
+    if(idx===2)return`<div class="w-ct"><div class="w-sl">${d.cred_label}</div><div class="w-g2">${d.credentials.map(c=>`<div class="w-box"><img src="${c.img}" class="w-img" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="openLb(this.src,this.alt,this)" style="aspect-ratio:16/10;object-fit:cover;margin-bottom:16px;" decoding="async" loading="lazy" alt="${c.title}"><h4>${c.type}</h4><div class="sm-name" style="color:var(--text);margin-bottom:8px;">${c.title}</div><p>${c.desc}</p></div>`).join('')}</div></div>`;
   }
   if(key==='contact'){
     return`<div class="w-hd"><div class="w-hd-grid"></div><div class="w-label">${d.num}</div><div class="w-h1">${d.h1}</div><div class="w-en">${d.en}</div><div style="background:rgba(77,163,255,.1);border:1px solid rgba(77,163,255,.25);padding:12px 16px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:var(--blue);">✦ ${d.avail}</div></div><div class="w-ct">${d.items.map(i=>`<div class="ci"><div class="ci-lbl">${i[0]}</div><div class="ci-val">${i[1]}</div></div>`).join('')}</div>`;
@@ -1288,8 +1288,9 @@ setLang = function(l){
 };
 
 // ─────── LIGHTBOX ───────
-function openLb(src){document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('on');}
-function closeLb(){document.getElementById('lb').classList.remove('on');}
+let zoomOpener;
+function openLb(src,alt='',opener){zoomOpener=opener;document.getElementById('lbImg').alt=alt;document.getElementById('lbImg').src=src;document.getElementById('lb').classList.add('on');document.querySelector('.lb-x').focus();}
+function closeLb(){document.getElementById('lb').classList.remove('on');zoomOpener?.focus();}
 
 // ─────── CLOCK ───────
 function updateClock(){
@@ -1418,7 +1419,7 @@ function toggleMusic(){
     master.gain.cancelScheduledValues(audioCtx.currentTime);
     master.gain.setValueAtTime(master.gain.value,audioCtx.currentTime);
     master.gain.linearRampToValueAtTime(0.9,audioCtx.currentTime+2);
-    isPlaying=true;
+    isPlaying=true;btn.setAttribute('aria-pressed','true');try{localStorage.setItem('dsy.sound','on')}catch{}
     btn.classList.add('playing');
     icon.textContent='♫';
   } else {
@@ -1427,7 +1428,7 @@ function toggleMusic(){
     master.gain.setValueAtTime(master.gain.value,audioCtx.currentTime);
     master.gain.linearRampToValueAtTime(0,audioCtx.currentTime+1.5);
     setTimeout(()=>{if(!isPlaying)audioCtx.suspend();},1600);
-    isPlaying=false;
+    isPlaying=false;btn.setAttribute('aria-pressed','false');try{localStorage.setItem('dsy.sound','off')}catch{}
     btn.classList.remove('playing');
     icon.textContent='♪';
   }

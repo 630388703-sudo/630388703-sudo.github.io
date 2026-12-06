@@ -1,0 +1,22 @@
+
+:focus-visible{outline:3px solid #5379ed!important;outline-offset:3px}
+html body{cursor:auto;user-select:text}
+#room canvas{cursor:grab!important}
+button,[role=button],a[href]{cursor:pointer}
+button,.top-nav a,nav a,.source-link,.rm-link,.studio-button{
+  min-width:44px!important;min-height:44px!important;
+}
+nav a,.source-link{display:inline-flex;align-items:center}
+.rm-rail{max-width:calc(100vw - 120px);overflow-x:auto;scrollbar-width:thin}
+.rm-rail button{flex:0 0 44px;align-items:center;justify-content:center}
+@media(max-width:700px){
+  .rm-rail{max-width:calc(100vw - 36px)}
+  #top .top-nav{gap:3px;justify-content:space-between}
+  #top .top-nav a{font-size:12px}
+  #room .rm-tools{gap:4px}
+  .book-tabs{overflow-x:auto}
+}
+@media(hover:none),(pointer:coarse){#cur,#ring,.rm-cursor{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

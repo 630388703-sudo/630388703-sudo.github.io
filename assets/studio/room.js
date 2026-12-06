@@ -17,7 +17,7 @@
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const q = new URLSearchParams(location.search);
   const small = () => innerWidth < 760 || innerHeight > innerWidth;
-  const wantRoom = () => !q.has('static');
+  const wantRoom = () => !q.has('static') && document.documentElement.classList.contains('dsy-3d') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   store.set('dsy.view', 'room');
 
   // ── the journey: one station per section, same content as the 2D site ──
