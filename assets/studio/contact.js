@@ -1,6 +1,11 @@
 /* Static contact form with optional Formspree delivery. */
 class PortfolioContact extends HTMLElement {
   connectedCallback(){
+    if(this.shadowRoot){
+      this.observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+      this.updateLanguage();
+      return;
+    }
     this.labels=[];
     const config=window.contactConfig;
     const root=this.attachShadow({mode:'open'});

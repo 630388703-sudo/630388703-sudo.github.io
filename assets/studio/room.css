@@ -253,3 +253,5 @@ html:not([lang=en]) .rm-state{font-weight:900!important;font-family:'Noto Sans S
 @keyframes rm-glow{from{transform:translate3d(-1.5%,0,0) scale(1)}to{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
 @keyframes rm-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){#room::before,#room::after{animation:none}}
+
+html.dsy-3d body:has(#room:not([hidden])) :is(#shell,.drift-bg,#fluid){visibility:hidden;pointer-events:none}

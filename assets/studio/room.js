@@ -12,8 +12,7 @@
   // served from the site itself (assets/vendor): no third-party CDN to wait for
   const V = 'assets/vendor/';
   const SCRIPTS = [V + 'three.min.js', V + 'CopyShader.js', V + 'LuminosityHighPassShader.js', V + 'EffectComposer.js', V + 'RenderPass.js', V + 'ShaderPass.js', V + 'UnrealBloomPass.js'];
-  const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
-  if (!webgl) return;
+  // WebGLRenderer checks support during build. Its error path restores the static view.
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const q = new URLSearchParams(location.search);
   const small = () => innerWidth < 760 || innerHeight > innerWidth;
@@ -54,6 +53,7 @@
     const level = () => (on && !ducked ? 0.8 : 0);
     const ramp = () => { if (master) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.6); };
     return {
+      show,
       async toggle() { on = !on; store.set('dsy.sound', on ? 'on' : 'off'); show(); if (on) { await init(); await ctx.resume(); } ramp(); },
       async unlock() { show(); if (unlocked || !on) return; unlocked = true; await init(); await ctx.resume(); ramp(); },
       duck(d) { ducked = d; ramp(); },
@@ -139,7 +139,7 @@
     if (root && S) { root.hidden = false; resume(); Sound.duck(false); return; }
     if (building) return building;
     building = (async () => {
-      root = document.createElement('div'); root.id = 'room'; root.hidden = true;
+      root = document.createElement('div'); root.id = 'room'; root.hidden = false;
       root.innerHTML = `<canvas></canvas><div class="rm-vig" aria-hidden="true"></div>
         <header class="rm-top"><button class="rm-corner tl rm-brand" data-go="home" aria-label="${tr('首页', 'Home')}">D<b>.</b>S<b>.</b>Y</button>
           <div class="rm-tools"><button data-go="thinking" data-l='["思考","Thinking"]'>${tr('思考', 'Thinking')}</button><span class="rm-sep"></span><button class="rm-sound" aria-pressed="false" title="PYNCHON — James Gargette (CC0)" data-l='["声音","Sound"]'>${tr('声音', 'Sound')}</button><span class="rm-sep"></span><button data-lang="zh">CN</button><b>/</b><button data-lang="en">EN</button></div>
@@ -153,10 +153,12 @@
       $$('[data-lang]', root).forEach(b => b.onclick = () => { if (typeof setLang === 'function') setLang(b.dataset.lang); relabel(); });
       $$('[data-go]', root).forEach(b => b.onclick = () => nav(b.dataset.go));
       $$('.rm-rail button', root).forEach(b => b.onclick = () => goTo(+b.dataset.i));
+      Sound.show();
       $('.rm-sound', root).onclick = () => Sound.toggle();
       root.addEventListener('pointerdown', () => Sound.unlock(), { once: true });
+      caption(0);
       progress(6, tr('正在加载场景组件', 'Loading scene components'));
-      try { await loadAll(); root.hidden = false; build(); } catch (e) { console.error(e); LD()?.remove(); root.remove(); root = null; building = null; document.documentElement.classList.remove('dsy-3d'); origHero(); return; }
+      try { await loadAll(); build(); S.cur = 0; } catch (e) { console.error(e); window.dismissIntro(); root.remove(); root = null; building = null; document.documentElement.classList.remove('dsy-3d'); origHero(); return; }
       progress(92, tr('正在绘制首帧', 'Drawing the first frame')); start(); requestAnimationFrame(() => requestAnimationFrame(finishLoader));
     })();
     await building; building = null;
@@ -178,10 +180,10 @@
     if (where === 'home') { closePanel(); goTo(0); return; }
     openPanel(where);
   }
-  function goTo(i) { S.target = STATIONS[i].x; }
+  function goTo(i) { if(S) S.target = STATIONS[i].x; else building?.then(() => { if(S) goTo(i); }); }
   function relabel() {
     $$('[data-l]', root).forEach(b => { b.textContent = L(JSON.parse(b.dataset.l)); });
-    if (S) S.cur = -1;
+    if (S) S.cur = -1; else caption(0);
     if (panelKind) openPanel(panelKind);
   }
 

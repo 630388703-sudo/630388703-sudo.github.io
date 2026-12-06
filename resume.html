@@ -96,7 +96,7 @@ footer{border-top:1px solid rgba(200,230,90,.2);padding:36px 0;position:relative
     </div>
   </div>
 </div>
-<audio id="bgm" src="bgm.mp3" loop></audio>
+<audio id="bgm" src="assets/room/audio/pynchon-loop.mp3" preload="none" loop></audio>
 <nav id="navbar">
   <a class="nav-logo" href="index.html">SIYU DIAO</a>
   <ul class="nav-links">
@@ -171,18 +171,22 @@ document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.le
 (function raf(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(raf);})();
 document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';ring.style.width='44px';ring.style.height='44px';});el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='34px';ring.style.height='34px';});});
 window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20));
-let lang=localStorage.getItem('sd-lang')||'en';
+let lang=localStorage.getItem('dsy.lang')||'en';
 const langBtn=document.getElementById('langBtn');
 function applyLang(){document.querySelectorAll('[data-en][data-zh]').forEach(el=>{const v=el.getAttribute('data-'+lang);if(v!==null)el.innerHTML=v;});langBtn.textContent=lang==='en'?'中文':'EN';}
-function toggleLang(){lang=lang==='en'?'zh':'en';localStorage.setItem('sd-lang',lang);applyLang();}
+function toggleLang(){lang=lang==='en'?'zh':'en';localStorage.setItem('dsy.lang',lang);applyLang();}
 applyLang();
 const bgm=document.getElementById('bgm'),musicBtn=document.getElementById('musicBtn'),musicIcon=document.getElementById('musicIcon');
 let musicOn=false;bgm.volume=0.3;
-function checkMusic(){const p=localStorage.getItem('sd-music');if(p==='yes')enableMusic();else if(p==='no')skipMusic();else document.getElementById('music-modal').classList.add('show');}
-function enableMusic(){document.getElementById('music-modal').classList.remove('show');bgm.play().catch(()=>{});musicOn=true;musicIcon.textContent='♫';musicBtn.classList.add('on');localStorage.setItem('sd-music','yes');}
-function skipMusic(){document.getElementById('music-modal').classList.remove('show');musicOn=false;musicIcon.textContent='♪';localStorage.setItem('sd-music','no');}
-function toggleMusic(){if(!musicOn){bgm.play().catch(()=>{});musicOn=true;musicIcon.textContent='♫';musicBtn.classList.add('on');}else{bgm.pause();musicOn=false;musicIcon.textContent='♪';musicBtn.classList.remove('on');}}
-checkMusic();
+function toggleMusic(){
+  if(musicOn) bgm.pause();
+  else bgm.play().catch(()=>{musicOn=false;musicBtn.classList.remove('on');musicBtn.setAttribute('aria-pressed','false')});
+  musicOn=!musicOn;
+  musicIcon.textContent=musicOn?'♫':'♪';
+  musicBtn.classList.toggle('on',musicOn);
+  musicBtn.setAttribute('aria-pressed',String(musicOn));
+  try{localStorage.setItem('dsy.sound',musicOn?'on':'off')}catch{}
+}
 const mimg=document.getElementById('mimg'),mbub=document.getElementById('mbubble'),mascot=document.getElementById('mascot');
 let mHover=false,mState='idle';
 mascot.addEventListener('mouseenter',()=>{mHover=true;mbub.textContent=lang==='zh'?'这是我的简历！':'Here\'s my resume!';mbub.classList.add('show');});

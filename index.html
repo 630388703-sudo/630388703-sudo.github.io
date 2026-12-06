@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" href="assets/vendor/three.min.js" as="script">
-<script>/* 3D unless ?static or no WebGL — set before first paint so the loader is already dark */(function(){if(/[?&]static/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{var c=document.createElement("canvas");if(c.getContext("webgl2")||c.getContext("webgl"))document.documentElement.classList.add("dsy-3d");}catch(e){}})();</script>
+<script>
+if (!new URLSearchParams(location.search).has('static') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('dsy-3d');
+}
+</script>
 <title>刁思予 · DSY · Creative Technologist</title>
 <meta name="description" content="刁思予 · 数字媒体艺术 · 游戏、影像与交互创作者作品集 / Siyu Diao — creative technologist portfolio.">
 <meta property="og:type" content="website"><meta property="og:title" content="刁思予 · DSY · Creative Technologist"><meta property="og:description" content="在游戏、影像与交互之间，把好奇心变成可以感知的体验。"><meta property="og:image" content="https://630388703-sudo.github.io/assets/studio/og-cover.jpg">
@@ -733,8 +737,8 @@ a,button,.pc,.w-x,.w-tab,.w-img,.w-btn,.lt-btn{cursor:pointer!important;}
 @media(max-width:760px){#hero .h-wrap{max-width:100%}.hero-board{width:170px;height:190px;top:12%;right:-25px;opacity:.22}.hero-board .hero-sticker{display:none}.h-name::after{left:60%;top:-11%}#skills .sk-header{transform:none;box-shadow:5px 5px 0 #e7f15a}#skills .sk-core{gap:12px}#skills .sk-card,#skills .sk-card:nth-child(n){transform:none}#contact2{overflow-y:auto}#contact2 .ct2-inner{grid-template-columns:1fr;gap:24px;padding:40px 0}#contact2 .ct2-left{max-width:230px;margin:auto}.ct2-avatar{max-width:150px}.w-hd::after{display:none}#ld::after{right:5%;top:12%;font-size:9px}}
 @media(max-width:900px){#desk .p-grid.has-zhixu{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:300px}#desk .pc:nth-child(n){grid-column:span 1}#desk .pc:first-child{grid-column:span 2}}
 @media(max-width:640px){#desk .p-grid.has-zhixu{grid-template-columns:1fr;grid-auto-rows:310px;margin:76px 12px 58px;padding:4px 2px 22px;gap:18px}#desk .pc:nth-child(n){grid-column:span 1}#desk .pc:nth-child(2n){transform:none}#desk .pc-badge{font-size:8px;max-width:66%}#desk .pc-foot{padding:22px 16px 14px}#desk .zhixu-card::after{font-size:16px}}
-</style><link rel="stylesheet" href="assets/studio/studio.css?v=20260929-4"><link rel="stylesheet" href="assets/studio/drift.css?v=20261114b"><link rel="stylesheet" href="assets/studio/polish.css?v=20261114b"><link rel="stylesheet" href="assets/studio/room.css?v=20261114b"><link rel="stylesheet" href="assets/studio/loader.css?v=20261205c">
-<link rel="stylesheet" href="assets/studio/accessibility.css"><script src="assets/studio/project-facts.js"></script>
+</style><link rel="stylesheet" href="assets/studio/studio.css?v=20261206a"><link rel="stylesheet" href="assets/studio/room.css?v=20261206a"><link rel="stylesheet" href="assets/studio/loader.css?v=20261206a">
+<link rel="stylesheet" href="assets/studio/accessibility.css"><script defer src="assets/studio/project-facts.js"></script>
 <style>.project-facts,.project-facts small,.project-facts>span{display:block}.project-facts{font:inherit;line-height:1.55}.project-facts small{font-size:.85em}.archive-cover{height:auto}</style>
 <script defer src="assets/studio/contact-config.js"></script><script defer src="assets/studio/contact.js"></script></head>
 <body><noscript><style>html,body{overflow:auto!important;height:auto!important;cursor:auto!important}#ld,#shell,#cur,#ring{display:none!important}.static-archive{position:relative;z-index:10000;background:#101522;color:white;padding:5vw}.static-archive a{color:#c5d5ff}</style><main class="static-archive"><h1>刁思予 / DSY</h1><p>数字媒体艺术 · 游戏场景与交互设计，AIGC 与 UI/UX。</p><ul><li><a href="project-game-motion.html">阿蓝与狼</a> · 角色动作与施法镜头设计</li><li><a href="project-lightsout.html">熄灯巷</a> · 虚幻引擎第三人称动作游戏</li><li><a href="project-zhixu.html">知序</a> · AIGC 学习工具与知识库的移动端交互设计</li><li><a href="project-growthpain.html">生长痛</a> · 叙事探索游戏</li><li><a href="ai/jellyfish.html">机械水母</a> · 以代码生成的可交互三维形态</li><li><a href="?project=memory">忘了自己是什么</a> · 围绕记忆漂移的互动装置与影像</li><li><a href="?project=archive">马家大院档案</a> · 云南传统建筑的信息设计</li><li><a href="?project=afterimage">残像</a> · Game Jam 叙事解谜游戏</li></ul><a href="mailto:630388703@qq.com">630388703@qq.com</a></main></noscript>
@@ -1045,6 +1049,7 @@ const fB=[
   {x:.5,y:.15,c:[30,100,200],a:.04,t:2.4},{x:.12,y:.72,c:[0,229,255],a:.04,t:.6},
 ];
 function dfB(){
+  if (document.documentElement.classList.contains('dsy-3d') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   fx.clearRect(0,0,fw,fh);ft+=.005;
   fB.forEach(b=>{
     const x=(b.x+Math.sin(ft+b.t)*.07)*fw+(fmx-fw/2)*.02;
@@ -1388,12 +1393,12 @@ function toggleMusic(){
   }
 }
 </script>
-<script defer src="assets/studio/studio.js?v=20261204f"></script>
-<script defer src="assets/studio/drift.js?v=20261114b"></script>
+<script defer src="assets/studio/studio.js?v=20261206a"></script>
+<script defer src="assets/studio/drift.js?v=20261206a"></script>
 <script defer src="assets/vendor/gsap.min.js"></script>
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-<script defer src="assets/studio/motion.js?v=20261114b"></script>
-<script defer src="assets/studio/polish.js?v=20261114b"></script>
-<script defer src="assets/studio/room.js?v=20261205b"></script>
+<script defer src="assets/studio/motion.js?v=20261206a"></script>
+<script defer src="assets/studio/polish.js?v=20261206a"></script>
+<script defer src="assets/studio/room.js?v=20261206a"></script>
 </body>
 </html>
